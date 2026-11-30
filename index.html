@@ -138,6 +138,9 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 .ba .ph-a{background:var(--ph-after);align-items:flex-end;justify-content:flex-end;clip-path:inset(0 0 0 var(--pos))}
 .ba img{width:100%;height:100%;object-fit:cover;display:block}
 .ba .ph.has-img{padding:0}
+.ba .ph.scroll{display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ba .ph.scroll img{height:auto;object-fit:initial}
+.tag-b .hint{font-weight:400;color:var(--ink-2)}
 .ph-note{font-size:14px;color:var(--ink-2);max-width:44%;line-height:1.35}
 .tag{position:absolute;top:var(--s3);z-index:2;font:700 13px/1 var(--f-body);padding:6px 8px;border-radius:4px;background:#fff;color:var(--ink);pointer-events:none}
 .tag-b{left:var(--s3)}
@@ -409,7 +412,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
           <div class="frame">
             <div class="ba" data-ba>
               <!-- PLACEHOLDER: lichtbanner.nl before / after screenshots -->
-              <div class="ph ph-b has-img"><img src="img/before-lichtbanner.jpg" alt="The current lichtbanner.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
+              <div class="ph ph-b has-img scroll"><img src="img/before-lichtbanner-full.jpg" alt="The current lichtbanner.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
               <div class="ph ph-a has-img"><img src="img/after-lichtbanner.jpg" alt="Nick's redesign of lichtbanner.nl, contact section" loading="lazy" decoding="async" style="object-position:center center"></div>
               <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
               <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of lichtbanner.nl">
@@ -422,7 +425,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
         <article>
           <div class="frame">
             <div class="ba" data-ba>
-              <div class="ph ph-b has-img"><img src="img/before-regentessekamer.jpg" alt="The current regentessekamer.nl homepage" loading="lazy" decoding="async" style="object-position:center top"></div>
+              <div class="ph ph-b has-img scroll"><img src="img/before-regentessekamer-full.jpg" alt="The current regentessekamer.nl homepage" loading="lazy" decoding="async" style="object-position:center top"></div>
               <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's make-over</span></div>
               <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
               <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of De Regentessekamer">
@@ -581,6 +584,19 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
   const sliders = document.querySelectorAll('[data-ba]');
   sliders.forEach(ba => {
     const input = ba.querySelector('input');
+    /* Long screenshots: wheel over the frame scrolls the page inside it */
+    const scrollers = ba.querySelectorAll('.ph.scroll');
+    if (scrollers.length) {
+      const tb = ba.querySelector('.tag-b');
+      if (tb) tb.insertAdjacentHTML('beforeend', ' <span class="hint">· scroll</span>');
+      ba.addEventListener('wheel', e => {
+        const L = scrollers[0], max = L.scrollHeight - L.clientHeight;
+        if ((e.deltaY < 0 && L.scrollTop > 0) || (e.deltaY > 0 && L.scrollTop < max)) {
+          e.preventDefault();
+          scrollers.forEach(x => { x.scrollTop += e.deltaY; });
+        }
+      }, { passive: false });
+    }
     const set = v => ba.style.setProperty('--pos', v + '%');
     input.addEventListener('input', () => set(input.value));
     set(input.value);
