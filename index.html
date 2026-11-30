@@ -240,6 +240,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 .faq details p{color:var(--ink-2);padding-bottom:var(--s5)}
 
 /* About */
+
 .about-pic{grid-column:1 / span 4;aspect-ratio:4/5;background:var(--blue-50);border:1px solid var(--line);border-radius:var(--r-frame);display:flex;align-items:flex-end;padding:var(--s4)}
 .about-text{grid-column:6 / span 7;display:grid;gap:var(--s4);align-content:center;justify-items:start}
 .about-text p{font-size:19px;color:var(--ink-2)}
@@ -309,6 +310,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+.about-pic.about-img{padding:0;display:block;width:100%;height:auto;object-fit:cover;object-position:50% 18%;background:none}
 </style>
 </head>
 <body>
@@ -504,8 +506,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 
   <section class="sec" id="about" aria-labelledby="about-title">
     <div class="wrap grid">
-      <!-- PLACEHOLDER: photo of Nick. Replace this block with <img src="nick.jpg" alt="Nick Schippers"> -->
-      <div class="about-pic" role="img" aria-label="Photo of Nick Schippers, to be added"><span class="ph-note" style="max-width:none">Photo of Nick</span></div>
+      <img class="about-pic about-img" src="nick.jpg" alt="Nick Schippers in a navy suit, smiling" width="928" height="1152" loading="lazy" decoding="async">
       <div class="about-text">
         <h2 id="about-title">Hi, I'm Nick</h2>
         <p>I studied design at the Grafisch Lyceum Rotterdam (MBO level 4) and did my internship at Studio Convex. Now I help businesses improve their websites and designs.</p>
