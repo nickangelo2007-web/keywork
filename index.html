@@ -413,7 +413,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
             <div class="ba" data-ba>
               <!-- PLACEHOLDER: lichtbanner.nl before / after screenshots -->
               <div class="ph ph-b has-img scroll"><img src="img/before-lichtbanner-full.jpg" alt="The current lichtbanner.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
-              <div class="ph ph-a has-img"><img src="img/after-lichtbanner.jpg" alt="Nick's redesign of lichtbanner.nl, contact section" loading="lazy" decoding="async" style="object-position:center center"></div>
+              <div class="ph ph-a has-img scroll"><img src="img/after-lichtbanner-full.jpg" alt="Nick's redesign of lichtbanner.nl, contact section" loading="lazy" decoding="async" style="object-position:center center"></div>
               <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
               <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of lichtbanner.nl">
               <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
@@ -590,7 +590,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
       const tb = ba.querySelector('.tag-b');
       if (tb) tb.insertAdjacentHTML('beforeend', ' <span class="hint">· scroll</span>');
       ba.addEventListener('wheel', e => {
-        const L = scrollers[0], max = L.scrollHeight - L.clientHeight;
+        const L = [...scrollers].reduce((m, x) => (x.scrollHeight > m.scrollHeight ? x : m)), max = L.scrollHeight - L.clientHeight;
         if ((e.deltaY < 0 && L.scrollTop > 0) || (e.deltaY > 0 && L.scrollTop < max)) {
           e.preventDefault();
           scrollers.forEach(x => { x.scrollTop += e.deltaY; });
