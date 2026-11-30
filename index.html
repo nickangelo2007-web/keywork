@@ -137,6 +137,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 .ba .ph-b{background:var(--ph-before);align-items:flex-end;justify-content:flex-start}
 .ba .ph-a{background:var(--ph-after);align-items:flex-end;justify-content:flex-end;clip-path:inset(0 0 0 var(--pos))}
 .ba img{width:100%;height:100%;object-fit:cover;display:block}
+.ba .ph.has-img{padding:0}
 .ph-note{font-size:14px;color:var(--ink-2);max-width:44%;line-height:1.35}
 .tag{position:absolute;top:var(--s3);z-index:2;font:700 13px/1 var(--f-body);padding:6px 8px;border-radius:4px;background:#fff;color:var(--ink);pointer-events:none}
 .tag-b{left:var(--s3)}
@@ -372,7 +373,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
         <div class="frame">
           <div class="ba" data-ba data-nudge>
             <!-- PLACEHOLDER: replace with <img src="studioconvex-before.jpg" alt="..."> -->
-            <div class="ph ph-b"><span class="ph-note">Screenshot of the current studioconvex.nl</span></div>
+            <div class="ph ph-b has-img"><img src="img/before-studioconvex.jpg" alt="The current studioconvex.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
             <!-- PLACEHOLDER: replace with <img src="studioconvex-after.jpg" alt="..."> -->
             <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's make-over</span></div>
             <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
@@ -394,7 +395,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
           <div class="frame">
             <div class="ba" data-ba>
               <!-- PLACEHOLDER: same studioconvex.nl screenshots as the hero -->
-              <div class="ph ph-b"><span class="ph-note">Screenshot of the current studioconvex.nl</span></div>
+              <div class="ph ph-b has-img"><img src="img/before-studioconvex.jpg" alt="The current studioconvex.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
               <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's make-over</span></div>
               <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
               <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of studioconvex.nl">
@@ -408,8 +409,8 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
           <div class="frame">
             <div class="ba" data-ba>
               <!-- PLACEHOLDER: lichtbanner.nl before / after screenshots -->
-              <div class="ph ph-b"><span class="ph-note">Screenshot of the current lichtbanner.nl</span></div>
-              <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's new version</span></div>
+              <div class="ph ph-b has-img"><img src="img/before-lichtbanner.jpg" alt="The current lichtbanner.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
+              <div class="ph ph-a has-img"><img src="img/after-lichtbanner.jpg" alt="Nick's redesign of lichtbanner.nl, contact section" loading="lazy" decoding="async" style="object-position:center center"></div>
               <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
               <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of lichtbanner.nl">
               <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
@@ -421,16 +422,15 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
         <article>
           <div class="frame">
             <div class="ba" data-ba>
-              <!-- PLACEHOLDER: third project, name to confirm -->
-              <div class="ph ph-b"><span class="ph-note">Before</span></div>
-              <div class="ph ph-a"><span class="ph-note">After</span></div>
+              <div class="ph ph-b has-img"><img src="img/before-regentessekamer.jpg" alt="The current regentessekamer.nl homepage" loading="lazy" decoding="async" style="object-position:center top"></div>
+              <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's make-over</span></div>
               <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of project 3">
+              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of De Regentessekamer">
               <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
             </div>
           </div>
-          <h3>Project 3</h3>
-          <p class="muted">Website and social posts</p>
+          <h3>De Regentessekamer</h3>
+          <p class="muted">regentessekamer.nl · Website refresh</p>
         </article>
       </div>
     </div>
