@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keywork – website v4 (anti-slop)</title>
+<meta name="description" content="Keywork refreshes and improves websites and designs for businesses in and around Delft. Your business, but sharper.">
+<meta name="theme-color" content="#1D3D8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Familjen+Grotesk:wght@700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a local maker talking to a shop owner. Calm, direct, homely, no sales talk.
+   IDEA: the shop window that gets re-dressed. Before and after is the picture, not decoration.
+   PICTURE: the before/after slider sits in the hero and in Work, in flat hairline frames.
+   COLOUR and TYPE: white ground, Keywork blue #1D3D8F, one red (#D0313F) per screen. Fraunces headings, Source Sans 3 body.
+   LAYOUT: 12-col asymmetric (7/5, 5/7), ruled lists instead of card grids, slim footer. */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --ink:#0F1B33; --ink-2:#3E4960; --line:#D8DEE9; --line-2:#B9C3D4;
+  --blue-50:#F2F5FA; --blue-100:#DCE4F3; --blue-600:#1D3D8F; --blue-700:#152E6E;
+  --red-500:#E63946; --red-600:#D0313F; --red-700:#B02532;
+  --ph-before:#D9DDE4; --ph-after:#E6ECF6;
+  --f-head:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  --f-mark:"Familjen Grotesk","Helvetica Neue",Helvetica,sans-serif;
+  --r:6px; --r-frame:8px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --max:1200px; --gut:max(5vw,20px); --head-h:68px;
+  --t:150ms ease;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--head-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-head);color:var(--blue-600);margin:0;line-height:1.08;font-optical-sizing:auto}
+h2{font-size:clamp(32px,2.2vw + 20px,48px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:var(--blue-600);text-underline-offset:.2em;text-decoration-thickness:1px;transition:color var(--t),text-decoration-color var(--t)}
+a:hover{color:var(--blue-700);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue-600);outline-offset:3px;border-radius:2px}
+::selection{background:var(--blue-600);color:#fff}
+.wrap{max-width:calc(var(--max) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6)}
+@media (max-width:960px){.grid{column-gap:var(--s4)}}
+@media (max-width:600px){.grid{column-gap:var(--s2)}}
+.sec{padding-block:clamp(56px,7vw,112px);border-top:1px solid var(--line)}
+.muted{color:var(--ink-2)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:99;background:var(--blue-600);color:#fff;padding:10px 14px;border-radius:var(--r)}
+.skip:focus{top:12px}
+
+/* Wordmark: PLACEHOLDER until Nick draws the final logo. The "o" is a keyhole. */
+.mark{font-family:var(--f-mark);font-weight:700;letter-spacing:-.03em;color:var(--blue-600);line-height:1;display:inline-flex;align-items:baseline;white-space:nowrap;text-decoration:none}
+.mark:hover{color:var(--blue-600);text-decoration:none}
+.kh{width:.58em;height:.58em;fill:var(--red-500);margin:0 .02em 0 .03em;transform:translateY(.04em);flex:none}
+.logo{font-size:26px;padding-block:9px}
+.logo-tag{font:600 13px/1 var(--f-body);color:var(--ink-2);margin-left:12px;padding-left:12px;border-left:1px solid var(--line-2);letter-spacing:0;align-self:center}
+
+/* Buttons: one definition, three tones. Colour change only on hover. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:var(--r);border:1px solid var(--bb,var(--blue-600));background:var(--bg-b,var(--blue-600));color:var(--fg-b,#fff);font:700 17px/1.2 var(--f-body);text-decoration:none;cursor:pointer;transition:background-color var(--t),border-color var(--t),color var(--t)}
+.btn:hover{color:var(--fg-b,#fff);text-decoration:none;background:var(--bg-h,var(--blue-700));border-color:var(--bg-h,var(--blue-700))}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-red{--bg-b:var(--red-600);--bb:var(--red-600);--bg-h:var(--red-700)}
+.btn-line{--bg-b:transparent;--fg-b:var(--blue-600);--bb:var(--line-2);--bg-h:var(--blue-50)}
+.btn-line:hover{color:var(--blue-600);border-color:var(--blue-600)}
+.btn-white{--bg-b:#fff;--fg-b:var(--blue-600);--bb:#fff;--bg-h:var(--blue-100)}
+.btn-white:hover{color:var(--blue-700)}
+.btn-sm{min-height:44px;padding:10px 16px;font-size:16px}
+.link{font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+
+/* Header + mobile menu */
+.head{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid transparent;transition:border-color var(--t)}
+.head.scrolled{border-bottom-color:var(--line)}
+.head-in{display:flex;align-items:center;gap:var(--s5);height:var(--head-h)}
+.head-in .mark{margin-right:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav li a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-weight:600;text-decoration:none;border-radius:var(--r);transition:background-color var(--t),color var(--t)}
+.nav li a:hover{background:var(--blue-50);color:var(--blue-600)}
+.nav .ext svg{width:14px;height:14px;margin-left:4px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line-2);border-radius:var(--r);background:#fff;color:var(--blue-600);cursor:pointer;place-items:center;padding:0}
+.burger svg{width:22px;height:22px}
+.burger .i-x{display:none}
+.burger[aria-expanded="true"] .i-x{display:block}
+.burger[aria-expanded="true"] .i-menu{display:none}
+@media (max-width:880px){
+  .burger{display:grid}
+  .nav{position:fixed;inset:var(--head-h) 0 auto 0;background:#fff;border-bottom:1px solid var(--line);padding:var(--s2) var(--gut) var(--s5);opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s linear 150ms}
+  .nav.open{opacity:1;visibility:visible;transition-delay:0s}
+  .nav ul{flex-direction:column;gap:0}
+  .nav li a{min-height:56px;padding:0;border-radius:0;border-bottom:1px solid var(--line);font:600 22px/1.2 var(--f-head);color:var(--blue-600)}
+  .nav li a:hover{background:none}
+  .nav .nav-cta{margin-top:var(--s5);width:100%}
+  .head-cta{display:none}
+}
+@media (min-width:881px){.nav .nav-cta{display:none}}
+@media (max-width:420px){.logo-tag{display:none}}
+
+/* Hero */
+.hero{padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
+.hero .grid{align-items:center;row-gap:var(--s7)}
+.hero-text{grid-column:1 / span 6;display:grid;gap:var(--s5);justify-items:start}
+.hero-pic{grid-column:7 / span 6}
+.hero h1{display:grid;gap:var(--s4)}
+.hero .big{font-size:clamp(64px,9vw,132px);letter-spacing:-.045em;line-height:.85;margin-left:-.04em}
+.hero .slogan{font-size:clamp(34px,3vw + 14px,56px);font-weight:700;color:var(--ink);letter-spacing:-.015em}
+.promise{font-weight:700;font-size:19px;color:var(--ink)}
+.promise small{display:block;font-weight:400;font-size:16px;color:var(--ink-2);margin-top:2px}
+.lead{font-size:19px;color:var(--ink-2)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
+@media (max-width:960px){.hero-text,.hero-pic{grid-column:1 / -1}}
+
+/* Before / after slider. PLACEHOLDER frames: swap .ph blocks for <img> screenshots. */
+.frame{border:1px solid var(--line-2);border-radius:var(--r-frame);background:#fff;padding:6px;box-shadow:0 1px 2px rgba(15,27,51,.06)}
+.ba{--pos:50%;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;user-select:none;-webkit-user-select:none}
+.ba .ph{position:absolute;inset:0;display:flex;padding:var(--s4)}
+.ba .ph-b{background:var(--ph-before);align-items:flex-end;justify-content:flex-start}
+.ba .ph-a{background:var(--ph-after);align-items:flex-end;justify-content:flex-end;clip-path:inset(0 0 0 var(--pos))}
+.ba img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-note{font-size:14px;color:var(--ink-2);max-width:44%;line-height:1.35}
+.tag{position:absolute;top:var(--s3);z-index:2;font:700 13px/1 var(--f-body);padding:6px 8px;border-radius:4px;background:#fff;color:var(--ink);pointer-events:none}
+.tag-b{left:var(--s3)}
+.tag-a{right:var(--s3);background:var(--blue-600);color:#fff}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;z-index:2;pointer-events:none;box-shadow:0 0 0 1px rgba(15,27,51,.15)}
+.knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:1px solid var(--line-2);color:var(--blue-600);display:grid;place-items:center}
+.knob svg{width:20px;height:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.ba input:focus-visible ~ .ba-line .knob{outline:2px solid var(--blue-600);outline-offset:2px}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s4);margin-top:var(--s3);font-size:15px;color:var(--ink-2)}
+.cap b{color:var(--ink);font-weight:700}
+.nw{white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Section heads in a 5/7 split */
+.side{grid-column:1 / span 4;display:grid;gap:var(--s3);align-content:start}
+.main{grid-column:6 / span 7}
+.side p{font-size:19px;color:var(--ink-2)}
+@media (max-width:880px){.side,.main{grid-column:1 / -1}.side{margin-bottom:var(--s6)}}
+
+/* Work */
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:start;margin-top:var(--s7)}
+.work h3{margin-top:var(--s4)}
+@media (max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
+
+/* Ruled lists: services, steps, prices */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s2) var(--s5);padding-block:var(--s5);border-bottom:1px solid var(--line)}
+.rows p{color:var(--ink-2)}
+.rows .lead-row h3{font-size:26px}
+@media (max-width:560px){.rows li{grid-template-columns:minmax(0,1fr)}}
+
+.prices{width:100%;border-collapse:collapse;border-top:1px solid var(--line-2)}
+.prices td{padding:var(--s5) 0;border-bottom:1px solid var(--line);vertical-align:top}
+.prices td+td{padding-left:var(--s5)}
+.prices .nm{font:600 22px/1.25 var(--f-head);color:var(--blue-600);width:34%}
+.prices .pr{text-align:right;white-space:nowrap}
+.from{display:block;font:700 28px/1 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
+.was{display:block;margin-top:6px;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.prices .ds{color:var(--ink-2)}
+@media (max-width:640px){
+  .prices tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s4);padding-block:var(--s5);border-bottom:1px solid var(--line)}
+  .prices td{padding:0;border:0}.prices td+td{padding-left:0}
+  .prices .nm{grid-column:1;width:auto}.prices .pr{grid-column:2;grid-row:1 / span 2}.prices .ds{grid-column:1;margin-top:var(--s2)}
+}
+.plan{margin-top:var(--s6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s5);padding:var(--s5);border:1px solid var(--line-2);border-radius:var(--r-frame)}
+.plan h3{font-size:22px}
+.plan p{color:var(--ink-2);grid-column:1}
+.plan .pr{grid-column:2;grid-row:1 / span 2;text-align:right}
+.after-prices{margin-top:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4)}
+.after-prices p{color:var(--ink-2)}
+@media (max-width:480px){.plan{grid-template-columns:minmax(0,1fr)}.plan .pr{grid-column:1;grid-row:auto;text-align:left}}
+
+.steps h3{color:var(--ink)}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line-2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:64px;padding-block:var(--s3);font:600 21px/1.3 var(--f-head);color:var(--blue-600);transition:color var(--t)}
+.faq summary:hover{color:var(--blue-700)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;flex:none;transition:opacity var(--t)}
+.faq details[open] .i-plus,.faq details:not([open]) .i-minus{display:none}
+.faq details p{color:var(--ink-2);padding-bottom:var(--s5)}
+
+/* About */
+.about-pic{grid-column:1 / span 4;aspect-ratio:4/5;background:var(--blue-50);border:1px solid var(--line);border-radius:var(--r-frame);display:flex;align-items:flex-end;padding:var(--s4)}
+.about-text{grid-column:6 / span 7;display:grid;gap:var(--s4);align-content:center;justify-items:start}
+.about-text p{font-size:19px;color:var(--ink-2)}
+@media (max-width:880px){.about-pic{grid-column:1 / span 8;max-width:340px;margin-bottom:var(--s6)}.about-text{grid-column:1 / -1}}
+
+/* Contact */
+.contact{background:var(--blue-600);color:#fff;padding-block:clamp(64px,8vw,120px)}
+.contact h2{color:#fff;font-size:clamp(36px,3vw + 18px,60px)}
+.contact .c-text{grid-column:1 / span 6;display:grid;gap:var(--s4);align-content:start}
+.contact .c-text p{font-size:19px;color:#DCE4F3}
+.contact .c-act{grid-column:8 / span 5;display:grid;gap:var(--s4);align-content:end;justify-items:start}
+.mail{padding-block:9px;font:600 clamp(20px,1.4vw + 12px,26px)/1.25 var(--f-head);color:#fff;overflow-wrap:anywhere}
+.mail:hover{color:#fff}
+.c-btns{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.btn-ghost-w{--bg-b:transparent;--fg-b:#fff;--bb:rgba(255,255,255,.45);--bg-h:var(--blue-700)}
+.btn-ghost-w:hover{color:#fff;border-color:#fff}
+.copied{font-size:15px;color:#DCE4F3;min-height:1.5em}
+.contact :focus-visible{outline-color:#fff}
+@media (max-width:880px){.contact .c-text,.contact .c-act{grid-column:1 / -1}.contact .c-act{margin-top:var(--s6)}}
+
+/* Footer: one slim row */
+.foot{padding-block:var(--s6);font-size:15px;color:var(--ink-2)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
+.foot-in .mark{font-size:22px;margin-right:auto;color:var(--blue-600)}
+.foot a{color:var(--ink-2);display:inline-block;padding-block:10px}
+.foot a:hover{color:var(--blue-600)}
+
+/* Motion: one calm intro in the hero (opacity only) and one nudge of the first slider. */
+@keyframes in{from{opacity:0}to{opacity:1}}
+.hero-text>*,.hero-pic{animation:in 400ms ease both}
+.hero-text>*:nth-child(2){animation-delay:80ms}
+.hero-text>*:nth-child(3){animation-delay:160ms}
+.hero-text>*:nth-child(4){animation-delay:240ms}
+.hero-pic{animation-delay:200ms}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons: Lucide (lucide.dev, ISC licence): arrow-right, arrow-up-right, menu, x, chevrons-left-right, plus, minus, mail, copy -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <!-- Keyhole: PLACEHOLDER logo shape, Nick draws the final one -->
+  <symbol id="kh" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M0 50A50 50 0 1 1 100 50A50 50 0 1 1 0 50ZM43 52.4A15 15 0 1 1 57 52.4L61 78H39Z"/></symbol>
+</svg>
+
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="mark logo" href="#main" aria-label="Keywork, web and design, home">Keyw<svg class="kh" aria-hidden="true"><use href="#kh"/></svg>rk<span class="logo-tag">Web &amp; Design</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#about">About</a></li>
+        <!-- PLACEHOLDER: replace with the live portfolio URL -->
+        <li><a class="ext" href="https://claude.ai/artifact/2j4KUwrx6wnG34fBMqLV8g">Portfolio<svg aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+      </ul>
+      <a class="btn nav-cta" href="#contact">Email me</a>
+    </nav>
+    <a class="btn btn-sm head-cta" href="#contact">Email me</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg class="i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i-x" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <h1 id="hero-title">
+          <span class="mark big" aria-hidden="true">Keyw<svg class="kh"><use href="#kh"/></svg>rk</span>
+          <span class="sr">Keywork: </span>
+          <span class="slogan">Your business, <span class="nw">but sharper.</span></span>
+        </h1>
+        <p class="promise">A complete new website in 1 to 2 days.<small>The days start once I have all your texts and photos.</small></p>
+        <p class="lead">I refresh and improve websites and designs for businesses that want to look sharper, and bring them to life with a touch of animation.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="#contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me about your website</a>
+          <a class="link" href="#work">See the before and after<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <figure class="hero-pic" style="margin:0">
+        <div class="frame">
+          <div class="ba" data-ba data-nudge>
+            <!-- PLACEHOLDER: replace with <img src="studioconvex-before.jpg" alt="..."> -->
+            <div class="ph ph-b"><span class="ph-note">Screenshot of the current studioconvex.nl</span></div>
+            <!-- PLACEHOLDER: replace with <img src="studioconvex-after.jpg" alt="..."> -->
+            <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's make-over</span></div>
+            <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of studioconvex.nl">
+            <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
+          </div>
+        </div>
+        <figcaption class="cap"><span><b>Studio Convex</b> · studioconvex.nl</span><span>Website refresh</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Same business. <span class="nw">Sharper look</span></h2>
+      <div class="work">
+        <article>
+          <div class="frame">
+            <div class="ba" data-ba>
+              <!-- PLACEHOLDER: lichtbanner.nl before / after screenshots -->
+              <div class="ph ph-b"><span class="ph-note">Screenshot of the current lichtbanner.nl</span></div>
+              <div class="ph ph-a"><span class="ph-note">Screenshot of Nick's new version</span></div>
+              <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of lichtbanner.nl">
+              <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
+            </div>
+          </div>
+          <h3>Lichtbanner</h3>
+          <p class="muted">lichtbanner.nl · Website refresh</p>
+        </article>
+        <article>
+          <div class="frame">
+            <div class="ba" data-ba>
+              <!-- PLACEHOLDER: third project, name to confirm -->
+              <div class="ph ph-b"><span class="ph-note">Before</span></div>
+              <div class="ph ph-a"><span class="ph-note">After</span></div>
+              <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of project 3">
+              <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
+            </div>
+          </div>
+          <h3>Project 3</h3>
+          <p class="muted">Website and social posts</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services" aria-labelledby="services-title">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="services-title">Services</h2>
+        <p>Websites first. Then everything around them.</p>
+      </div>
+      <ul class="rows main">
+        <li class="lead-row"><h3>Websites</h3><p>My main service. I take the site you already have, clean it up and make it quick and easy to use on a phone.</p></li>
+        <li><h3>Designs</h3><p>Logos, menus, flyers and social posts that look like they belong to the same business.</p></li>
+        <li><h3>Animation</h3><p>A moving logo or a short clip for social media. The small extra that makes people look twice.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="prices" aria-labelledby="prices-title">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="prices-title">Prices</h2>
+        <p>Launch prices are for my first 3 clients. Every project is different, so you get a clear quote before I start.</p>
+      </div>
+      <div class="main">
+        <table class="prices">
+          <caption class="sr">Packages with launch price and normal price</caption>
+          <tbody>
+            <tr><td class="nm">Quick fix</td><td class="ds">One page or a few small fixes: text, colours, photos, phone view.</td><td class="pr"><span class="from">from €99</span><span class="was">normally <s>€150</s></span></td></tr>
+            <tr><td class="nm">Website refresh</td><td class="ds">A refresh of your existing site, up to 5 pages, that works well on phones.</td><td class="pr"><span class="from">from €299</span><span class="was">normally <s>€450</s></span></td></tr>
+            <tr><td class="nm">Refresh plus</td><td class="ds">A website refresh, plus social media templates or a small animation.</td><td class="pr"><span class="from">from €449</span><span class="was">normally <s>€750</s></span></td></tr>
+          </tbody>
+        </table>
+        <div class="plan">
+          <h3>Monthly plan</h3>
+          <p>Keeps your site online, nothing more. Changes are priced separately, per change, and agreed with you first.</p>
+          <div class="pr"><span class="from">€15</span><span class="was">per month</span></div>
+        </div>
+        <div class="after-prices">
+          <p>Every package includes 2 rounds of changes.</p>
+          <a class="btn btn-line" href="#contact">Ask for a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-title">
+    <div class="wrap grid">
+      <div class="side">
+        <h2 id="how-title">How it works</h2>
+        <p>Three simple steps, so you always know where you are.</p>
+      </div>
+      <ol class="rows main steps">
+        <li><h3>We talk</h3><p>Over coffee or a call. You show me what you have and what bothers you about it.</p></li>
+        <li><h3>I refresh</h3><p>I build on what is already there and show you the work along the way.</p></li>
+        <li><h3>We go live</h3><p>Together we put your sharper site and designs out there. You get every file, and small changes stay easy.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-title">
+    <div class="wrap grid">
+      <div class="side"><h2 id="faq-title">Questions</h2></div>
+      <div class="main faq">
+        <details><summary>How long does it take?<svg class="i-plus" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-minus" aria-hidden="true"><use href="#i-minus"/></svg></summary><p>A complete new website takes 1 to 2 days. The days start once you have sent me all texts and photos. Often we can take them from your current site.</p></details>
+        <details><summary>How does payment work?<svg class="i-plus" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-minus" aria-hidden="true"><use href="#i-minus"/></svg></summary><p>You pay half when we start and half when the work is delivered, within 14 days of the invoice.</p></details>
+        <details><summary>What do I need to give you?<svg class="i-plus" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-minus" aria-hidden="true"><use href="#i-minus"/></svg></summary><p>Your logo, texts, photos and the login of your current website, if you have one.</p></details>
+        <details><summary>What if I don't like it?<svg class="i-plus" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-minus" aria-hidden="true"><use href="#i-minus"/></svg></summary><p>Every package includes 2 rounds of changes. We adjust it together until it fits your business.</p></details>
+        <details><summary>What does a change cost later on?<svg class="i-plus" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-minus" aria-hidden="true"><use href="#i-minus"/></svg></summary><p>All files are yours. Each change is priced on its own, and you hear the price before I start.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="wrap grid">
+      <!-- PLACEHOLDER: photo of Nick. Replace this block with <img src="nick.jpg" alt="Nick Schippers"> -->
+      <div class="about-pic" role="img" aria-label="Photo of Nick Schippers, to be added"><span class="ph-note" style="max-width:none">Photo of Nick</span></div>
+      <div class="about-text">
+        <h2 id="about-title">Hi, I'm Nick</h2>
+        <p>I studied design at the Grafisch Lyceum Rotterdam (MBO level 4) and did my internship at Studio Convex. Now I help businesses improve their websites and designs.</p>
+        <!-- PLACEHOLDER: replace with the live portfolio URL -->
+        <a class="link" href="https://claude.ai/artifact/2j4KUwrx6wnG34fBMqLV8g">See my portfolio<svg width="18" height="18" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap grid">
+      <div class="c-text">
+        <h2 id="contact-title">Ready for a <span class="nw">sharper look?</span></h2>
+        <p>Tell me what you have now and what you would like to change. I will take a look and get back to you myself.</p>
+      </div>
+      <div class="c-act">
+        <a class="mail" href="mailto:nickangelo2007@gmail.com">nickangelo2007@gmail.com</a>
+        <div class="c-btns">
+          <a class="btn btn-white" href="mailto:nickangelo2007@gmail.com?subject=A%20sharper%20website"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+          <button class="btn btn-ghost-w" type="button" id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy address</button>
+        </div>
+        <p class="copied" id="copied" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="mark" href="#main" aria-label="Keywork, home">Keyw<svg class="kh" aria-hidden="true"><use href="#kh"/></svg>rk</a>
+    <span>Delfgauw</span>
+    <a href="mailto:nickangelo2007@gmail.com">nickangelo2007@gmail.com</a>
+    <!-- PLACEHOLDER: privacy statement page -->
+    <a href="#main">Privacy</a>
+    <span>&copy; 2026 Keywork</span>
+  </div>
+</footer>
+
+<script>
+{
+  const head = document.getElementById('head');
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger.focus(); }
+  });
+  matchMedia('(min-width: 881px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  const onScroll = () => head.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const sliders = document.querySelectorAll('[data-ba]');
+  sliders.forEach(ba => {
+    const input = ba.querySelector('input');
+    const set = v => ba.style.setProperty('--pos', v + '%');
+    input.addEventListener('input', () => set(input.value));
+    set(input.value);
+  });
+
+  /* One gentle nudge of the hero slider, so people see it can move. Skipped for reduced motion. */
+  const nudge = document.querySelector('[data-nudge]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nudge && !calm) {
+    const input = nudge.querySelector('input');
+    let start = null, touched = false;
+    input.addEventListener('pointerdown', () => { touched = true; });
+    input.addEventListener('keydown', () => { touched = true; });
+    const step = t => {
+      if (touched) return;
+      if (start === null) start = t;
+      const p = Math.min((t - start) / 1400, 1);
+      const v = 50 - 14 * Math.sin(p * Math.PI);
+      input.value = v; nudge.style.setProperty('--pos', v + '%');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    setTimeout(() => requestAnimationFrame(step), 900);
+  }
+
+  const copy = document.getElementById('copy');
+  const copied = document.getElementById('copied');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('nickangelo2007@gmail.com');
+      copied.textContent = 'Address copied.';
+    } catch (err) {
+      copied.textContent = 'Copying did not work here. The address is nickangelo2007@gmail.com';
+    }
+  });
+}
+</script>
+</body>
+</html>
