@@ -315,6 +315,12 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .about-pic.about-img{padding:0;display:block;width:100%;height:auto;object-fit:cover;object-position:50% 18%;background:none}
+.cform{display:grid;gap:12px;width:100%;margin-top:8px}
+.cform label{font-size:15px;color:#DCE4F3;display:grid;gap:4px}
+.cform input,.cform textarea{font:17px/1.4 var(--f-body);padding:12px;border:1px solid rgba(255,255,255,.45);border-radius:var(--r);background:#fff;color:var(--ink);width:100%}
+.cform textarea{min-height:120px;resize:vertical}
+.cform .btn{justify-self:start}
+@media (max-width:600px){.cform .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -532,6 +538,14 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
           <button class="btn btn-ghost-w" type="button" id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy address</button>
         </div>
         <p class="copied" id="copied" aria-live="polite"></p>
+         <form class="cform" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="b37e04cf-3a31-4a9c-8d05-e4742b370bf9">
+  <input type="hidden" name="subject" value="New message via Keywork Design">
+  <label>Your name<input type="text" name="name" required></label>
+  <label>Your email<input type="email" name="email" required></label>
+  <label>Your message<textarea name="message" required></textarea></label>
+  <button class="btn btn-white" type="submit">Send message</button>
+</form>
       </div>
     </div>
   </section>
