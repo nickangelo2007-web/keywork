@@ -545,6 +545,51 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
      // },
      ====================================================================== */
   var PROJECTS = [
+    {
+      title: 'DINO',
+      desc: 'Een korte 3D-animatie met Lego-figuren. Hij lijkt op stop motion, maar is volledig in 3D gemaakt.',
+      meta: '3D-animatie · 11 seconden',
+      media: 'assets/work/dino.mp4',
+      alt: 'Een Lego-dinosaurus in warm licht, uit de 3D-animatie DINO'
+    },
+    {
+      title: 'Beethoven Summit',
+      desc: 'De beelden voor een evenement over chip-talent: presentaties, plattegrond, menukaart en een animatie op de achtergrond.',
+      meta: 'Eventbeelden · Motion design en grafisch ontwerp',
+      media: 'assets/work/beethoven.mp4',
+      alt: 'Het Beethoven-logo met een afstudeerhoed op een groene verloop-achtergrond met printplaatlijnen',
+      gallery: [
+        'assets/work/beethoven-plattegrond.jpg',
+        'assets/work/beethoven-netpresenter-1.jpg',
+        'assets/work/beethoven-netpresenter-2.jpg',
+        'assets/work/beethoven-menukaart.jpg'
+      ]
+    },
+    {
+      title: 'Crystalloids promo',
+      desc: 'Een korte promovideo voor Crystalloids, met geanimeerde tekst en lijnen.',
+      meta: 'Promovideo · 45 seconden · Motion design',
+      media: 'assets/work/crystalloids.mp4',
+      alt: 'Witte achtergrond met het Crystalloids-logo en de tekst "Build your future. Build with Crystalloids."'
+    },
+    {
+      title: 'De Regentessekamer',
+      desc: 'Een nieuw ontwerp voor de website van De Regentessekamer in Delft.',
+      meta: 'Websiteontwerp · Make-over',
+      media: 'assets/work/regentessekamer.jpg',
+      alt: 'Bovenkant van de nieuwe website van De Regentessekamer',
+      gallery: [
+        'assets/work/regentessekamer-nieuw.jpg',
+        'assets/work/regentessekamer-oud.jpg'
+      ]
+    },
+    {
+      title: 'SDV Hackathon 2026',
+      desc: 'Een geanimeerd logo voor de Eclipse SDV Hackathon in Friedrichshafen, waarbij de lijnen zich opbouwen in neon.',
+      meta: 'Logo-animatie · 20 seconden · Motion design',
+      media: 'assets/work/sdv-hackathon.mp4',
+      alt: 'Het geanimeerde logo van de SDV Hackathon 2026'
+    }
   ];
 
   PROJECTS = PROJECTS.filter(function (p) { return p && p.title && !/^Project \d+$/.test(p.title); });
@@ -663,6 +708,7 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
       el.muted = true; el.loop = true; el.playsInline = true;
       el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
       el.preload = 'metadata';
+      el.poster = path.replace(/\.mp4$/i, '.jpg');   /* optional still next to the video; shown until it plays */
       if (opts.controls) { el.controls = true; if (!reduceMotion) el.autoplay = true; }
       if (alt) el.setAttribute('aria-label', alt);
       el.src = path;
