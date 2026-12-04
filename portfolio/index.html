@@ -385,7 +385,7 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
       <div class="about__body">
         <h2 id="over-title">Over mij</h2>
         <p class="lead">Ik studeer Mediavormgeving (MBO&nbsp;4) aan het GLR en richt me op 3D en animatie.</p>
-        <p class="soft-p">Ik woon in Delfgauw, vlak bij Delft. Naast school heb ik Keywork, waarmee ik websites en ontwerp voor lokale ondernemers maak.</p>
+        <p class="soft-p">Ik woon in Delfgauw, vlak bij Delft. Naast school heb ik Keywork, waarmee ik websites ontwerp voor lokale ondernemers.</p>
       </div>
     </div>
     <div class="container about__more">
@@ -405,7 +405,7 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
             <p><strong>Studio Convex, Delft</strong> <span class="soft">· stage (2026 – nu)</span></p>
             <p>Online en hybride events organiseren, graphics ontwerpen, animaties maken en visuals samenstellen.</p>
             <p class="kort__gap"><strong>Keywork Design</strong> <span class="soft">· eigen bedrijf (2026 – nu)</span></p>
-            <p>Websites en ontwerp voor lokale ondernemers. <a href="https://keywork-rosy.vercel.app/">Bekijk de site</a></p>
+            <p>Websites ontwerpen voor lokale ondernemers. <a href="https://keywork-rosy.vercel.app/">Bekijk de site</a></p>
           </dd>
         </div>
         <div class="kort__row">
@@ -573,9 +573,19 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
       if (i < 0) { measuredBase = null; return; }
       var range = document.createRange();
       range.setStart(node, i + 1); range.setEnd(node, i + 2);   /* the second p */
-      var left = range.getBoundingClientRect().left;
+      var left = range.getBoundingClientRect().left;   /* origin of the second p */
       var W = window.innerWidth;
-      measuredBase = left > 0 && left < W ? left / W : null;
+      /* Use the real letter shapes: middle of the gap between the ink of the first p and the ink of the second p */
+      var mid = left;
+      var cs = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = ctx.measureText('p');
+      var ls = parseFloat(cs.letterSpacing) || 0;
+      var origin1 = left - (m.width + ls);                 /* origin of the first p */
+      var inkRight1 = origin1 + m.actualBoundingBoxRight;  /* right edge of the first p */
+      var inkLeft2 = left - m.actualBoundingBoxLeft;       /* left edge of the second p */
+      if (isFinite(inkRight1) && isFinite(inkLeft2)) mid = (inkRight1 + inkLeft2) / 2;
+      measuredBase = mid > 0 && mid < W ? mid / W : null;
     } catch (e) { measuredBase = null; }
   }
   var baseEdge = function () { return measuredBase || cssBase(); };
