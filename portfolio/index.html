@@ -560,7 +560,25 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
   var introT = 1;            /* 0..1 progress of the intro wipe; 1 = done */
   var ticking = false;
 
-  var baseEdge = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--base')) || .4; };
+  /* Resting edge of the blue field: exactly between the two p's of "Schippers".
+     Measured from the real text so it holds at every screen size and font. */
+  var cssBase = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--base')) || .4; };
+  var measuredBase = null;
+  function measureBase() {
+    try {
+      var el = document.querySelector('.layer--white .name span:last-child');
+      var node = el && el.firstChild;
+      if (!node) { measuredBase = null; return; }
+      var i = node.data.indexOf('pp');
+      if (i < 0) { measuredBase = null; return; }
+      var range = document.createRange();
+      range.setStart(node, i + 1); range.setEnd(node, i + 2);   /* the second p */
+      var left = range.getBoundingClientRect().left;
+      var W = window.innerWidth;
+      measuredBase = left > 0 && left < W ? left / W : null;
+    } catch (e) { measuredBase = null; }
+  }
+  var baseEdge = function () { return measuredBase || cssBase(); };
 
   function update() {
     ticking = false;
@@ -581,7 +599,9 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
   }
   function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('resize', function () { measureBase(); requestUpdate(); });
+  measureBase();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measureBase(); requestUpdate(); });
 
   /* ---------- Intro: name in blue on white, then the field wipes in over it ---------- */
   if (!reduceMotion && window.scrollY < 10 && !location.hash) {
