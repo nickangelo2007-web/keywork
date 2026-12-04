@@ -118,7 +118,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 .lead{font-size:19px;color:var(--ink-2)}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
 @media (max-width:960px){.hero-text,.hero-pic{grid-column:1 / -1}}
-/* Phone: the hero is text and CTA only. The Studio Convex slider becomes the first item in Work (.work-m). */
+/* Phone: the hero is text and CTA only. */
 @media (max-width:760px){
   .hero{padding-block:var(--s5) var(--s7)}
   .hero-pic{display:none}
@@ -179,8 +179,7 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 /* Work */
 .work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:start;margin-top:var(--s7)}
 .work h3{margin-top:var(--s4)}
-.work-m{display:none}
-@media (max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.work-m{display:block}}
+@media (max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
   .sec{padding-block:var(--s7)}
   .side{margin-bottom:var(--s5)}
@@ -398,21 +397,6 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
     <div class="wrap">
       <h2 id="work-title">Before and <span class="nw">after</span></h2>
       <div class="work">
-        <!-- Phone only: the hero slider is hidden on phones, so Studio Convex opens the Work list there. Keep in sync with the hero figure. -->
-        <article class="work-m">
-          <div class="frame">
-            <div class="ba" data-ba>
-              <!-- PLACEHOLDER: same studioconvex.nl screenshots as the hero -->
-              <div class="ph ph-b has-img"><img src="img/before-studioconvex.jpg" alt="The current studioconvex.nl homepage" loading="lazy" decoding="async" style="object-position:left top"></div>
-              <div class="ph ph-a has-img scroll"><img src="img/after-studioconvex-full.jpg" alt="Nick's redesign of studioconvex.nl" loading="lazy" decoding="async" style="object-position:center top"></div>
-              <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of studioconvex.nl">
-              <span class="ba-line" aria-hidden="true"><span class="knob"><svg><use href="#i-lr"/></svg></span></span>
-            </div>
-          </div>
-          <h3>Studio Convex</h3>
-          <p class="muted">studioconvex.nl · Website refresh</p>
-        </article>
         <article>
           <div class="frame">
             <div class="ba" data-ba>
