@@ -6,7 +6,8 @@
     nav.classList.toggle("open", open);
     document.documentElement.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    var nl = document.documentElement.lang === "nl";
+    burger.setAttribute("aria-label", open ? (nl ? "Menu sluiten" : "Close menu") : (nl ? "Menu openen" : "Open menu"));
     if (open) nav.querySelector("a").focus();
   };
   burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
