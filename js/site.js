@@ -119,3 +119,13 @@
     }
   });
 }
+
+const pv = document.getElementById("privacy");
+if (pv && pv.showModal) {
+  document.querySelectorAll(".pv-open").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    pv.showModal();
+  }));
+  pv.querySelector(".pv-x").addEventListener("click", () => pv.close());
+  pv.addEventListener("click", e => { if (e.target === pv) pv.close(); });
+}
