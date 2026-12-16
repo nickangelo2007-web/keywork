@@ -231,6 +231,8 @@ html.locked { overflow: hidden; }
 .dlg__body { padding: clamp(24px, 4vw, 48px); display: grid; gap: 40px; }
 .dlg__hero video, .dlg__hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .dlg__kind { font-weight: 700; }
+.dlg__link { margin-top: 24px; }
+.dlg__hero a { display: block; }
 .story { display: grid; gap: 32px; }
 .story section { display: grid; gap: 8px; }
 @media (min-width: 760px) { .story section { grid-template-columns: 14rem 1fr; gap: 32px; } }
@@ -373,7 +375,7 @@ html.locked { overflow: hidden; }
     </div>
     <div class="dlg__body">
       <div class="dlg__hero frame" data-hero></div>
-      <div><p class="dlg__kind" data-kind></p><div data-desc></div></div>
+      <div><p class="dlg__kind" data-kind></p><div data-desc></div><p class="dlg__link" data-link hidden></p></div>
       <div class="story">
         <section><h3>Het idee</h3><div data-idea></div></section>
         <section><h3>Hoe ik het maakte</h3><div data-process></div></section>
@@ -572,7 +574,17 @@ html.locked { overflow: hidden; }
     const projSec = trigger.closest('.proj');
     dlg.style.setProperty('--dlg-bg', projSec ? getComputedStyle(projSec).getPropertyValue('--bg') : 'var(--blue)');
     q('[data-back]').hidden = !fromMore;
-    const hero = q('[data-hero]'); hero.textContent = ''; hero.appendChild(media(p.media, p.alt, { controls: true }));
+    const hero = q('[data-hero]'); hero.textContent = '';
+    const lnk = q('[data-link]'); lnk.textContent = ''; lnk.hidden = !p.link;
+    if (p.link) {
+      const label = p.linkLabel || 'Bekijk het project';
+      const a = el('a', 'btn', label); a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+      a.appendChild(el('span', 'sr', ' (opent in nieuw tabblad)'));
+      lnk.appendChild(a);
+      const ha = el('a'); ha.href = p.link; ha.target = '_blank'; ha.rel = 'noopener';
+      ha.setAttribute('aria-label', `${label} (opent in nieuw tabblad)`);
+      ha.appendChild(media(p.media, p.alt, { controls: true })); hero.appendChild(ha);
+    } else hero.appendChild(media(p.media, p.alt, { controls: true }));
     q('[data-kind]').textContent = p.kind || '';
     q('[data-desc]').textContent = ''; if (p.desc) q('[data-desc]').appendChild(el('p', '', p.desc));
     fill(q('[data-idea]'), p.idea, 'wat was de opdracht en voor wie maakte je het?');
