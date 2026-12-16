@@ -2,356 +2,255 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nick Schippers · Portfolio</title>
+<meta name="claude:search" content="Tweede ontwerpvariant van een portfolio-website voor een designer en animator, in de huisstijl van zijn webdesignbedrijf: wit, blauw en een rood accent. Elk project staat op een eigen kleurvlak in een witte lijst, met een video die speelt zodra hij in beeld komt en een voor-en-na-schuif bij een website-make-over. Een knop opent een pop-up met tegels van meer werk. Ook wel portfolio, persoonlijke site of showcase.">
 <meta name="description" content="Portfolio van Nick Schippers, designer en animator. 3D, motion design en grafisch ontwerp. Op zoek naar een stage van februari tot en met juni 2027.">
 <meta name="theme-color" content="#1D3D8F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Source+Sans+3:ital,wght@0,400..700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Familjen+Grotesk:wght@700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
-/* ==========================================================================
-   Nick Schippers, portfolio. CV visual language (solid blue field, Fraunces
-   name, round photo, thin lines) told as a scroll sequence:
-   1. intro: the blue field wipes in over the name, letters turn white where it passes
-   2. scroll: the field grows to full width (scrubbed, pinned)
-   3. top 5 werk on blue
-   4. the blue ends; white "Over mij" with photo follows in normal scroll, then the rest.
-   Without JS or with reduced motion: no pin, no scrub, final states.
-   ========================================================================== */
-
-/* 1. Tokens -------------------------------------------------------------- */
+/* Variant 2 in de Keywork-stijl.
+   Van Keywork: Fraunces-koppen in blauw, Source Sans 3, Familjen Grotesk voor de naam,
+   blauw #1D3D8F met een rood accent, witte lijsten, 6px-knoppen, 5/7-verdeling, voor/na-schuif.
+   Eigen aan het portfolio: elk project op een kleurvlak uit zijn eigen beeld. */
 :root {
-  --blue: #1D3D8F;
-  --ink: #0F1B33;
-  --ink-soft: #4A5670;
-  --ink-strong: #0B0F19;
-  --ink-faint: #6E7687;
-  --bg: #FFFFFF;
-  --tint: #F2F5FA;
-  --line: #C9D2E3;
-  --on-blue-soft: #D6DEF0;
-  --line-on-blue: rgba(255, 255, 255, .28);
-
-  --font-body: "Source Sans 3", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-
-  --fs-body: 1.125rem;
-  --fs-small: 1rem;
-  --fs-lead: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-  --fs-h2: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
-  --fs-display: clamp(3rem, 1.5rem + 7vw, 8rem);
-
-  --gutter: clamp(1.25rem, 5vw, 5rem);
-  --max: 82rem;
-  --section: clamp(4rem, 3rem + 5vw, 7.5rem);
-  --base: .52;              /* resting position of the field edge (mobile) */
-  --ease: cubic-bezier(.22, .8, .24, 1);
-  --radius: 4px;
+  --ink: #0F1B33; --ink-2: #3E4960; --line: #D8DEE9; --line-2: #B9C3D4;
+  --blue-50: #F2F5FA; --blue-100: #DCE4F3; --blue: #1D3D8F; --blue-700: #152E6E;
+  --red: #D0313F; --red-700: #B02532;
+  --f-head: "Fraunces", Georgia, serif;
+  --f-body: "Source Sans 3", Verdana, sans-serif;
+  --f-mark: "Familjen Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+  --t1: 18px; --t2: 24px; --t3: clamp(32px, 2.2vw + 20px, 48px); --t4: clamp(64px, 8vw, 112px);
+  --r: 6px; --r-frame: 8px;
+  --max: 1200px; --gut: max(5vw, 20px); --head-h: 68px;
+  --sec: clamp(64px, 8vw, 120px);
   color-scheme: light;
 }
-@media (min-width: 900px) { :root { --base: .4; } }
-
-/* 2. Base ---------------------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.6;
-  color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip;
-}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head-h) + 16px); }
+body { margin: 0; background: #fff; color: var(--ink); font: 18px/1.7 var(--f-body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; color: var(--blue); margin: 0; line-height: 1.15; }
-h2 { font-size: var(--fs-h2); letter-spacing: -0.015em; }
-h3 { font-size: 1.25rem; }
-p { margin: 0; text-wrap: pretty; }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--f-head); color: var(--blue); margin: 0; line-height: 1.08; font-optical-sizing: auto; }
+h2 { font-size: var(--t3); font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: var(--t2); font-weight: 700; line-height: 1.25; }
+p { margin: 0; max-width: 36em; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--blue-700); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+.proj :focus-visible, .contact :focus-visible, .dlg__bar :focus-visible, .hero__pic :focus-visible { outline-color: #fff; }
+.proj .ba input:focus-visible ~ .ba-line .knob { outline-color: #fff; }
 ::selection { background: var(--blue); color: #fff; }
+.wrap { max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 99; background: var(--blue); color: #fff; padding: 10px 14px; border-radius: var(--r); }
+.skip:focus { top: 12px; }
 
-.skip-link {
-  position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  background: #fff; color: var(--blue); padding: .75rem 1rem; border-radius: var(--radius); font-weight: 600;
-}
-.skip-link:focus { top: 1rem; }
-.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.container {
-  width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto;
-  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
-}
-.display { font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-display); line-height: .95; letter-spacing: -0.03em; font-variation-settings: "opsz" 144, "SOFT" 0; }
+/* Knoppen: zoals Keywork, één definitie, tinten via variabelen */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: var(--r); border: 1px solid var(--bb, var(--blue)); background: var(--bg-b, var(--blue)); color: var(--fg-b, #fff); font: 700 var(--t1)/1.2 var(--f-body); text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+.btn:hover { color: var(--fg-h, var(--fg-b, #fff)); background: var(--bg-h, var(--blue-700)); border-color: var(--bg-h, var(--blue-700)); text-decoration: none; }
+.btn-red { --bg-b: var(--red); --bb: var(--red); --bg-h: var(--red-700); }
+.btn-white { --bg-b: #fff; --fg-b: var(--ink); --bb: #fff; --bg-h: var(--blue-100); --fg-h: var(--ink); }
 
-/* 3. Stage 1: name + blue field ----------------------------------------- */
-/* --edge (0..1) is the right edge of the field as a fraction of the width.
-   The field and both copies of the name are clipped with the same value,
-   so the colour change always sits exactly on the edge. */
-.stage { position: relative; background: var(--bg); }
-.stage__pin { --edge: var(--base); position: relative; height: 100vh; height: 100svh; min-height: 32rem; overflow: hidden; }
-.anim .stage { height: calc(100svh + 70svh); }
-.anim .stage__pin { position: sticky; top: 0; }
-@media (min-width: 900px) { .anim .stage { height: calc(100svh + 110svh); } }
+/* Lijst rond beeld, zoals de etalages op Keywork */
+.frame { border: 1px solid var(--line-2); border-radius: var(--r-frame); background: #fff; padding: 6px; }
+.frame > video, .frame > img, .frame > .ba { border-radius: 4px; }
 
-.field, .layer { position: absolute; inset: 0; }
-.field { background: var(--blue); clip-path: inset(0 calc(100% - var(--edge) * 100%) 0 0); }
-.layer {
-  display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 3vw, 2rem);
-  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
-  padding-top: 3rem;
-}
-.layer--white { color: #fff; clip-path: inset(0 calc(100% - var(--edge) * 100%) 0 0); }
-.layer--blue { color: var(--blue); clip-path: inset(0 0 0 calc(var(--edge) * 100%)); }
-.name {
-  margin: 0; font-family: var(--font-serif); font-weight: 400; color: inherit;
-  font-size: min(24.5vw, 15.5rem); line-height: .84; letter-spacing: -0.035em;
-  font-variation-settings: "opsz" 144, "SOFT" 0; white-space: nowrap; padding-bottom: .1em;
-}
-.name span { display: block; }
-.role { font-weight: 600; font-size: 1.125rem; color: inherit; }
-@media (min-width: 900px) { .name { font-size: min(15.5vw, 15.5rem); } }
+/* Kopbalk: wit, zoals Keywork. Actief = wit op blauw. */
+.head { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+.head .wrap { display: flex; align-items: center; gap: 24px; height: var(--head-h); }
+.mark { font: 700 var(--t2)/1 var(--f-mark); letter-spacing: -.03em; color: var(--blue); text-decoration: none; margin-right: auto; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.mark:hover { color: var(--blue); text-decoration: none; }
+.nav ul { display: flex; gap: 4px; }
+.nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); font-weight: 600; text-decoration: none; border-radius: var(--r); transition: background-color 150ms ease, color 150ms ease; }
+.nav a:hover { background: var(--blue-50); color: var(--blue); }
+.nav a.is-active { background: var(--blue); color: #fff; }
+@media (max-width: 560px) { :root { --head-h: 60px; } .nav a { padding: 0 8px; } }
+@media (max-width: 400px) { .mark { display: none; } .head .wrap { justify-content: flex-end; } }
 
-/* Intro: the name fades in first (only while JS runs the intro) */
-.intro .layer { opacity: 0; }
-.intro.is-name .layer { opacity: 1; transition: opacity 500ms ease; }
+/* Hero: tekst links, DINO in een lijst rechts (Keywork-opbouw) */
+.hero { padding-block: clamp(40px, 6vw, 88px) var(--sec); }
+.hero .wrap { display: grid; gap: 48px; align-items: center; }
+.hero__text { display: grid; gap: 24px; justify-items: start; }
+.hero h1 { font-size: var(--t4); font-weight: 700; letter-spacing: -.045em; line-height: .88; margin-left: -.04em; }
+.hero__role { font: 700 var(--t3)/1.1 var(--f-head); color: var(--ink); letter-spacing: -.015em; }
+.hero__lead { font-size: var(--t2); line-height: 1.45; color: var(--ink-2); }
+.hero__pic { display: grid; gap: 12px; }
+.hero__pic video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #2E1C0B; }
+.cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--ink-2); }
+.cap b { color: var(--ink); }
+.cap button { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 960px) { .hero .wrap { grid-template-columns: 6fr 6fr; } }
 
-/* Nav lives in the pin: it scrolls away with the stage (never repeats) */
-.site-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding-top: env(safe-area-inset-top, 0px); }
-.site-nav ul { display: flex; justify-content: flex-end; gap: .25rem; padding-block: 1rem; }
-.site-nav a {
-  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem;
-  color: var(--ink); text-decoration: none; font-weight: 600; font-size: var(--fs-small);
-  /* Text colour splits exactly on the field edge: --split is set per link by JS (px from its left side) */
-  --split: -1px;
-  background: linear-gradient(90deg, #fff var(--split), var(--ink) var(--split));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.no-clip-text .site-nav a { -webkit-text-fill-color: currentColor; background: none; transition: color 200ms ease; }
-.no-clip-text .site-nav a.on-blue { color: #fff; }
-.site-nav a:hover { text-decoration: underline; }
-.site-nav a:focus-visible { outline-color: var(--blue); }
-.site-nav a.on-blue:focus-visible { outline-color: #fff; }
-.site-nav li:last-child a { margin-right: -.75rem; }
+/* Werk */
+.work-head { padding-block: var(--sec) 48px; border-top: 1px solid var(--line); }
+.work-head .wrap { display: grid; gap: 16px 32px; }
+.work-head p { font-size: var(--t2); line-height: 1.45; color: var(--ink-2); }
+@media (min-width: 900px) { .work-head .wrap { grid-template-columns: 5fr 7fr; align-items: end; } }
 
-/* 4. Stage 2: top 5 werk on blue ----------------------------------------- */
-.work { background: var(--blue); color: #fff; padding-block: clamp(1rem, 3vw, 2rem) var(--section); }
-.work :focus-visible { outline-color: #fff; }
-.work__head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-.work h2 { color: #fff; }
-.work__note { font-family: var(--font-serif); font-size: var(--fs-lead); line-height: 1.3; color: var(--on-blue-soft); font-variation-settings: "opsz" 36; max-width: 34rem; }
-.top5 { border-top: 1px solid var(--line-on-blue); }
-.top5 > li { border-bottom: 1px solid var(--line-on-blue); }
-.row { position: relative; display: grid; gap: 1rem 2rem; padding-block: clamp(1.5rem, 3vw, 2.25rem); grid-template-columns: 3rem minmax(0, 1fr); }
-@media (min-width: 900px) { .row { grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 26rem); align-items: center; } }
-.row__num { font-family: var(--font-serif); font-size: 1.25rem; color: var(--on-blue-soft); font-variant-numeric: tabular-nums; padding-top: .35rem; }
-@media (min-width: 900px) { .row__num { align-self: start; padding-top: 1rem; } }
-.row__text { display: grid; gap: .35rem; min-width: 0; }
-.row__title { color: #fff; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem); line-height: 1.02; letter-spacing: -0.02em; font-variation-settings: "opsz" 144; }
-.row__desc { color: var(--on-blue-soft); }
-.row__meta { color: var(--on-blue-soft); font-size: var(--fs-small); }
-.row__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: rgba(255, 255, 255, .08); grid-column: 2; }
-@media (min-width: 900px) { .row__media { grid-column: 3; } }
-.row__media > img, .row__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.row .tile__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.row:hover .row__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
-.more-btn { margin-top: 2rem; font: inherit; font-weight: 600; color: #fff; background: none; border: 0; padding: .5rem 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.more-btn:hover { text-decoration-thickness: 2px; }
-
-/* Shared tile pieces (also used in the pop-up grid) */
-.tile { position: relative; display: grid; gap: .9rem; }
-.tile__media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--tint); }
-.tile__media > img, .tile__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tile__text { display: grid; gap: .2rem; }
-.tile__title { font-size: 1.3125rem; }
-.tile__desc { color: var(--ink-soft); }
-.tile__link { font: inherit; color: inherit; letter-spacing: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
-.tile .tile__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.tile__link:focus-visible { outline: none; }
-.tile__link:focus-visible::after { outline: 2px solid currentColor; outline-offset: 6px; }
-.tile:hover .tile__title { text-decoration: underline; text-decoration-thickness: 1px; }
-
-/* Reveal on scroll: opacity + a wipe from the left (echo of the field) */
-.js [data-reveal] { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 700ms ease, clip-path 900ms var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
-.js [data-reveal].is-in { opacity: 1; clip-path: inset(-1rem); } /* negative inset: focus rings stay visible */
-.js [data-reveal="fade"] { clip-path: none; }
-
-/* 5. Stage 3: the blue ends; white "Over mij" with photo follows in normal scroll.
-   Photo + intro as a pair, the facts in a full-width grid below (no dead column, no rules per row). */
-.about { background: var(--bg); padding-block: var(--section); }
-.about__grid { display: grid; gap: 2rem 4.5rem; }
-.about__photo { width: min(100%, 22rem); height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+/* Elk project: kleurvlak uit het eigen beeld, beeld in een witte lijst */
+.proj { background: var(--bg); color: #fff; padding-block: clamp(56px, 6vw, 104px); }
+/* Stapel: elk project blijft staan tot het volgende eroverheen schuift */
+.stack > .proj, .stack > .more { position: sticky; top: var(--stick, var(--head-h)); min-height: calc(100svh - var(--head-h)); display: grid; align-content: center; }
+.stack > * > .wrap { width: 100%; }
+.stack > * + * { box-shadow: 0 -20px 32px -12px rgba(15, 27, 51, .35); }
+.stack > .more { min-height: 0; }
+.proj__grid { display: grid; gap: 32px 64px; align-items: center; }
+.proj__media video, .proj__media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.proj__text { display: grid; gap: 16px; justify-items: start; }
+.proj h2 { color: #fff; }
+.proj__kind { font-weight: 700; color: var(--acc); }
+.proj__strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.proj__strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
 @media (min-width: 900px) {
-  .about__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
-  .about__photo { width: 100%; }
+  .proj--l .proj__grid { grid-template-columns: 7fr 5fr; }
+  .proj--r .proj__grid { grid-template-columns: 5fr 7fr; }
+  .proj--r .proj__media { order: 2; }
+  .proj__strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.about__body { display: grid; gap: 1.1rem; min-width: 0; padding-bottom: .25rem; }
-.about__body h2 { font-size: var(--fs-h2); font-weight: 500; }
-.lead { font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-lead); line-height: 1.3; letter-spacing: -0.005em; font-variation-settings: "opsz" 36; }
-.about__body .soft-p { font-size: 1.1875rem; max-width: 40rem; }
+.p-dino  { --bg: #2E1C0B; --acc: #E8B26A; }
+.p-beet  { --bg: #0C3A33; --acc: #46D468; }
+.p-crys  { --bg: #A8131D; --acc: #FFFFFF; }
+.p-regen { --bg: #131A21; --acc: #D9A64E; }
+.p-sdv   { --bg: #1C0716; --acc: #F0469A; }
 
-/* Facts: one rule on top, then spacing. Quiet labels, content leads. */
-.facts {
-  margin: 1.5rem 0 0;
-  display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 4vw, 4rem);
-}
-@media (min-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) {
-  .facts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .fact { grid-column: span 2; }
-}
-.fact { display: grid; gap: .5rem; align-content: start; min-width: 0; }
-.facts dt { font-size: var(--fs-small); font-weight: 600; color: var(--ink-soft); }
-.facts dd { margin: 0; min-width: 0; }
-.facts dd > p + p { margin-top: .35rem; }
-.facts strong { font-weight: 600; }
-.job + .job { margin-top: 1rem; }
-/* Text hierarchy in Over mij: black = key info, grey = description, light grey = labels and dates */
-.about__body .lead { color: var(--ink-strong); }
-.about__body .soft-p { color: var(--ink-soft); }
-.facts dd { color: var(--ink-soft); }
-.facts strong, .facts .tools li { color: var(--ink-strong); }
-.facts dt { color: var(--blue); }
-.facts .meta, .facts .soft { color: var(--ink-faint); }
+/* Computer: het beeld vult het hele vlak. Video's paginabreed met de projectkleur als verloop
+   achter de tekst; De Regentessekamer: schuif vult de rechterhelft. */
+@media (min-width: 900px) {
+  .stack > .proj { padding-block: 0; overflow: hidden; }
+  .stack > .proj > .wrap { padding-block: 64px; }
+  .stack .proj__text { position: relative; z-index: 1; }
+  .stack .proj__media { position: absolute; top: 0; bottom: 0; border: 0; padding: 0; border-radius: 0; background: none; z-index: 0; }
+  .stack .proj__media > video, .stack .proj__media > .ba { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+  .stack .proj__strip { display: none; }
 
-/* In het kort: exact brief (1 Dec) */
-.about__more { margin-top: 96px; }
-.about__more-title { font-family: var(--font-serif); font-size: 56px; line-height: 1.05; letter-spacing: -0.01em; font-weight: 500; color: #1D3D8F; margin: 0 0 32px; }
-.kort { max-width: 960px; margin: 0; }
-.kort__row { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 24px; padding-block: 18px; }
-.kort__row + .kort__row { border-top: 1px solid #DDE2EA; }
-.kort__row:first-child { padding-top: 0; }
-.kort__row:last-child { padding-bottom: 0; }
-.kort dt { font-family: var(--font-body); font-size: 22px; line-height: 1.3; font-weight: 600; color: #1D3D8F; padding-top: 0; letter-spacing: 0; margin: 0; }
-.kort dd { margin: 0; font-size: 16px; line-height: 1.6; font-weight: 400; color: #4A5670; }
-.kort p { margin: 0; }
-.kort p + p { margin-top: 4px; }
-.kort p.kort__gap { margin-top: 20px; }
-.kort strong { font-size: 18px; font-weight: 600; color: #0B0F19; }
-.kort .soft { color: #6E7687; font-weight: 400; }
-.kort a { color: #1D3D8F; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 640px) {
-  .about__more-title { font-size: 40px; }
-  .kort__row { grid-template-columns: 1fr; row-gap: 6px; padding-block: 14px; }
-  .kort dt { padding-top: 0; font-size: 20px; }
-  .kort dd { font-size: 15px; }
-  .kort strong { font-size: 17px; }
+  .stack .proj--l.proj--bleed .proj__media { left: 0; right: 30%; }
+  .stack .proj--r.proj--bleed .proj__media { left: 30%; right: 0; }
+  .stack .proj--bleed .proj__media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(var(--dir), var(--bg) 0%, var(--bg) 16%, color-mix(in srgb, var(--bg) 60%, transparent) 30%, transparent 48%); }
+  .stack .proj--l.proj--bleed { --dir: 270deg; }
+  .stack .proj--r.proj--bleed { --dir: 90deg; }
+  .stack .proj--l .proj__grid { grid-template-columns: 7fr 5fr; }
+  .stack .proj--l .proj__text { grid-column: 2; }
+  .stack .proj--r .proj__grid { grid-template-columns: 5fr 7fr; }
+  .stack .proj--r .proj__text { grid-column: 1; grid-row: 1; }
+
+  .stack .proj--split .proj__media { right: 0; width: 56%; }
 }
 
-.facts dt { margin-bottom: .25rem; letter-spacing: .01em; }
-.facts dd > p + p, .job p + p { margin-top: .3rem; }
-.facts .tools li { font-weight: 500; }
-.facts .job__head { flex-direction: column; align-items: flex-start; gap: .1rem; }
-.job__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; align-items: baseline; }
-.meta { color: var(--ink-soft); font-size: var(--fs-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.soft { color: var(--ink-soft); }
-.tools { columns: 2; column-gap: 2rem; max-width: 26rem; }
-.tools li { break-inside: avoid; }
+/* Voor/na-schuif, zoals op Keywork */
+.ba { --pos: 50%; position: relative; aspect-ratio: 16 / 10; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; aspect-ratio: auto; }
+.ba .ba-a { clip-path: inset(0 0 0 var(--pos)); }
+.ba-tag { position: absolute; top: 12px; z-index: 2; font: 700 var(--t1)/1 var(--f-body); padding: 6px 8px; border-radius: 4px; background: #fff; color: var(--ink); pointer-events: none; }
+.ba-tag-b { left: 12px; } .ba-tag-a { right: 12px; background: var(--blue); color: #fff; }
+.ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; z-index: 2; pointer-events: none; box-shadow: 0 0 0 1px rgba(15,27,51,.15); }
+.knob { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; border: 1px solid var(--line-2); color: var(--blue); display: grid; place-items: center; }
+.knob svg { width: 20px; height: 20px; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; }
+.ba input:focus-visible ~ .ba-line .knob { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-.closer { background: var(--blue); color: #fff; padding-block: var(--section); }
-.closer :focus-visible { outline-color: #fff; }
-.closer__grid { display: grid; gap: 2rem 3rem; }
-@media (min-width: 900px) { .closer__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-.closer h2 { color: #fff; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; font-variation-settings: "opsz" 144; }
-@media (max-width: 899px) { .closer h2 { letter-spacing: -0.01em; font-variation-settings: "opsz" 72; } }
-.closer__body { display: grid; gap: 1.75rem; align-content: start; }
-.closer p { font-size: 1.25rem; color: var(--on-blue-soft); max-width: 34rem; }
-.closer__mail { font-family: var(--font-serif); font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2.25rem); color: #fff; overflow-wrap: anywhere; line-height: 1.2; }
-.closer__cv { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: #fff; font-size: 1.125rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-thickness 150ms ease; }
-.closer__cv:hover { text-decoration-thickness: 2px; }
-.closer__cv svg { width: 18px; height: 18px; flex: none; }
 
-.site-footer { background: var(--blue); color: rgba(255,255,255,.72); font-size: 16px; padding-bottom: env(safe-area-inset-bottom, 0px); }
-.footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding-block: 3rem 2.5rem; border-top: 1px solid rgba(255,255,255,.18); }
-.footer__label { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: rgba(255,255,255,.6); margin: 0 0 .5rem; letter-spacing: 0; }
-.site-footer ul { list-style: none; margin: 0; padding: 0; }
-.site-footer li + li { margin-top: .15rem; }
-.site-footer p { margin: 0; line-height: 1.6; color: #fff; }
-.site-footer a { color: #fff; text-decoration: none; display: inline-flex; min-height: 2.75rem; align-items: center; overflow-wrap: anywhere; }
-.site-footer .footer__cols a { min-height: 0; line-height: 1.6; padding-block: .2rem; }
-.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.site-footer a:focus-visible { outline-color: #fff; }
-.footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .75rem 1.25rem; border-top: 1px solid rgba(255,255,255,.18); font-size: 14px; }
-.footer__bottom a { color: rgba(255,255,255,.85); }
-@media (max-width: 899px) { .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .footer__cols { grid-template-columns: 1fr; gap: 1.5rem; } }
+/* Meer werk: kleinere stukken in een wisselend raster, beeld in een lijst */
+.more { padding-block: clamp(48px, 6vw, 88px); background: var(--blue-50); }
+.more__band { display: grid; gap: 24px 48px; align-items: center; }
+.more__band p { font-size: var(--t2); line-height: 1.45; color: var(--ink-2); margin-top: 8px; }
+.more__band .btn { justify-self: start; }
+@media (min-width: 800px) { .more__band { grid-template-columns: 1fr auto; } }
+.dlg--more { width: min(100% - 2rem, 80rem); }
+.more-empty { color: var(--ink-2); }
+.mosaic { display: grid; gap: 40px 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .mosaic > li { grid-column: span 4; }
+  .mosaic { align-items: start; }
+}
+.piece { position: relative; display: grid; gap: 12px; align-content: start; height: 100%; }
+.piece .frame { background: #fff; }
+.piece__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; background: var(--blue-50); }
+.piece__logo { object-fit: contain; padding: 12%; background: #0C3A33; }
 
-/* 7. Pop-ups "Al mijn werk" + projectpagina (native <dialog>) --------- */
-html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
-.modal {
-  --pad: clamp(1.25rem, 3.5vw, 3rem);
-  padding: 0; border: 0; margin: auto;
-  width: min(calc(100% - 2 * var(--gutter)), 84rem); height: calc(100dvh - 2 * clamp(1rem, 3vw, 2rem));
-  max-width: none; max-height: none; border-radius: var(--radius);
-  background: var(--bg); color: var(--ink); overflow: hidden; box-shadow: 0 2px 8px rgba(15, 27, 51, .08);
-}
-.modal::backdrop { background: rgba(15, 27, 51, .6); }
-.modal[open], .modal[open]::backdrop { animation: fade 220ms ease both; }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-.modal--project { width: min(calc(100% - 2 * var(--gutter)), 76rem); }
-.modal__scroll { height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
-.modal__bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; padding: .75rem var(--pad); background: #fff; border-bottom: 1px solid var(--line); }
-.modal__title { font-size: clamp(1.5rem, 1.3rem + 1vw, 2.125rem); min-width: 0; }
-.btn {
-  display: inline-flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .5rem 1rem;
-  font: inherit; font-weight: 600; font-size: 1rem; color: var(--blue); background: #fff;
-  border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
-}
-.btn:hover { border-color: var(--blue); background: var(--tint); }
-.modal__close { margin-left: auto; width: 2.75rem; padding: 0; justify-content: center; flex: none; }
-.modal__close svg { width: 1rem; height: 1rem; }
-.modal__back { min-width: 0; }
-.modal__back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.modal__body { padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad) clamp(3rem, 6vw, 5rem); }
-.modal__lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 40rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.modal-grid { display: grid; gap: 2.5rem 2rem; }
-@media (min-width: 640px) { .modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .modal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.project { max-width: 64rem; margin-inline: auto; display: grid; gap: clamp(2rem, 4vw, 3rem); }
-.project__hero { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--tint); }
-.project__hero > img, .project__hero > video, .project__shot > img, .project__shot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.project__hero > video { object-fit: contain; background: var(--ink); }
-.project__head { display: grid; gap: .6rem; }
-.project__meta { font-size: var(--fs-small); color: var(--ink-soft); }
-.project__story { display: grid; border-top: 1px solid var(--line); }
-.project__part { display: grid; gap: .75rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
-@media (min-width: 760px) { .project__part { grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; } }
-.project__text { display: grid; gap: 1rem; max-width: 40rem; }
-.project__gallery { display: grid; gap: 1.5rem; }
-@media (min-width: 640px) {
-  .project__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project__gallery.is-odd > li:first-child { grid-column: 1 / -1; }
-}
-.project__shot { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--tint); }
-@media (max-width: 639px) {
-  .modal, .modal--project { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; }
-  .modal__bar { padding-top: max(.75rem, env(safe-area-inset-top, 0px)); }
-}
+.piece__btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.piece__btn::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-frame); }
+.piece__btn:focus-visible { outline: none; }
+.piece__btn:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 4px; }
+.piece:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.piece:hover .frame { border-color: var(--blue); }
+.piece__kind { color: var(--ink-2); }
+.piece__desc { color: var(--ink-2); }
+.dlg__back { --bg-b: transparent; --fg-b: #fff; --bb: rgba(255,255,255,.6); --bg-h: rgba(255,255,255,.15); --fg-h: #fff; }
+.dlg__bar-l { display: flex; align-items: center; gap: 16px; }
 
-/* 8. Reduced motion: final states, no pin, no scrub --------------------- */
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1; clip-path: none; transition: none; }
-  .modal[open], .modal[open]::backdrop { animation: none; }
-  .site-nav a { transition: none; }
-}
+/* Over mij: 5/7 zoals Keywork, foto in een lijst */
+.about { padding-block: var(--sec); }
+.about__grid { display: grid; gap: 40px 64px; align-items: center; }
+.about__photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; }
+.about .frame { max-width: 26rem; }
+.about__body { display: grid; gap: 20px; }
+.about__lead { font-size: var(--t2); line-height: 1.45; color: var(--ink); }
+.about__body p:not(.about__lead) { color: var(--ink-2); }
+@media (min-width: 900px) { .about__grid { grid-template-columns: 5fr 7fr; } .about .frame { max-width: none; } }
+.kort { background: var(--blue-50); border-radius: var(--r); margin-top: clamp(48px, 6vw, 80px); padding: clamp(24px, 4vw, 48px); display: grid; gap: 24px 64px; }
+.kort dl { margin: 0; display: grid; gap: 32px 48px; }
+.kort dt { font: 700 var(--t2)/1.25 var(--f-head); color: var(--blue); margin-bottom: 4px; }
+.kort dd { margin: 0; color: var(--ink-2); }
+.kort dd b { color: var(--ink); }
+.kort dd p + p { margin-top: 8px; }
+@media (min-width: 760px) { .kort dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* Contact: blauw vlak */
+.contact { background: var(--blue); color: #fff; padding-block: var(--sec); }
+.contact .wrap { display: grid; gap: 24px 64px; }
+.contact h2 { color: #fff; }
+.contact__body { display: grid; gap: 24px; justify-items: start; align-content: start; }
+.contact__body p { font-size: var(--t2); line-height: 1.45; }
+.contact__mail { display: inline-block; padding-block: 4px; font: 500 var(--t3)/1.15 var(--f-head); color: #fff; overflow-wrap: anywhere; }
+.contact__mail:hover { color: #fff; }
+.contact .btn-white { --fg-b: var(--blue); --fg-h: var(--blue-700); }
+@media (min-width: 900px) { .contact .wrap { grid-template-columns: 5fr 7fr; } }
+
+/* Footer: slank, zoals Keywork */
+.foot { border-top: 1px solid var(--line); padding-block: 32px; color: var(--ink-2); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.foot .mark { margin-right: auto; }
+.foot a:not(.mark) { color: var(--ink-2); display: inline-flex; align-items: center; min-height: 44px; }
+.foot a:not(.mark):hover { color: var(--blue); }
+
+/* Projectpagina (dialog) */
+html.locked { overflow: hidden; }
+.dlg { padding: 0; border: 0; border-radius: var(--r-frame); width: min(100% - 2rem, 64rem); max-width: none; height: calc(100dvh - 2rem); max-height: none; background: #fff; color: var(--ink); overflow: hidden; }
+.dlg::backdrop { background: rgba(15,27,51,.7); }
+.dlg__scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.dlg__bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(24px, 4vw, 48px); background: var(--dlg-bg, var(--blue)); }
+.dlg__bar h2 { color: #fff; font-size: var(--t2); }
+.dlg__body { padding: clamp(24px, 4vw, 48px); display: grid; gap: 40px; }
+.dlg__hero video, .dlg__hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.dlg__kind { font-weight: 700; }
+.story { display: grid; gap: 32px; }
+.story section { display: grid; gap: 8px; }
+@media (min-width: 760px) { .story section { grid-template-columns: 14rem 1fr; gap: 32px; } }
+.todo { background: var(--blue-50); border-radius: var(--r); padding: 16px 20px; font-style: italic; color: var(--ink-2); }
+.gallery { display: grid; gap: 16px; }
+@media (min-width: 640px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gallery img { width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 639px) { .dlg { width: 100%; height: 100dvh; border-radius: 0; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Naar de inhoud</a>
+<a class="skip" href="#main">Naar de inhoud</a>
 
-<!-- STAGE 1: naam + blauw vlak. Het vlak en beide kopieën van de naam gebruiken dezelfde --edge. -->
-<header class="stage" id="top">
-  <div class="stage__pin" id="pin">
-    <div class="field" aria-hidden="true"></div>
-    <div class="layer layer--blue" aria-hidden="true">
-      <p class="name"><span>Nick</span><span>Schippers</span></p>
-      <p class="role">Designer &amp; animator</p>
-    </div>
-    <div class="layer layer--white">
-      <h1 class="name"><span>Nick</span><span>Schippers</span></h1>
-      <p class="role">Designer &amp; animator</p>
-    </div>
-    <nav class="site-nav" aria-label="Hoofdmenu">
-      <ul class="container">
+<header class="head">
+  <div class="wrap">
+    <a class="mark" href="#top">Nick Schippers</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <ul>
         <li><a href="#werk">Werk</a></li>
         <li><a href="#over-mij">Over mij</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -360,517 +259,340 @@ html.modal-open { overflow: hidden; scrollbar-gutter: stable; }
   </div>
 </header>
 
-<!-- SHOWREEL: zodra er een showreel is (bijv. assets/showreel.mp4), kan hier een sectie op blauw komen,
-     tussen de naam en de top 5: een 16:9 <video controls muted playsinline preload="metadata"> met poster.
-     Geen autoplay met geluid. -->
-
 <main id="main">
-  <!-- STAGE 2: top 5 werk op blauw. Gevuld uit PROJECTS (script onderaan). -->
-  <section class="work" id="werk" aria-labelledby="werk-title">
-    <div class="container">
-      <div class="work__head">
-        <h2 id="werk-title" class="display" data-reveal>Top 5 werk</h2>
-        <p class="work__note" id="work-empty" data-reveal style="--i:1">Mijn top 5 volgt binnenkort.</p>
-        <p class="work__note" id="work-intro" hidden>De projecten waar ik het meest trots op ben, van 3D-animatie tot posters.</p>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__text">
+        <h1 id="hero-title">Nick Schippers</h1>
+        <p class="hero__role">Designer en animator</p>
+        <p class="hero__lead">Ik maak 3D-animatie, motion design en grafisch ontwerp. Van februari tot en met juni 2027 zoek ik een stage van vier dagen per week.</p>
+        <a class="btn btn-red" href="#contact">Get connected</a>
       </div>
-      <ol class="top5" id="top5" hidden></ol>
-      <button class="more-btn" type="button" id="open-work" aria-haspopup="dialog" aria-controls="work-modal" hidden>Bekijk al mijn werk</button>
+      <figure class="hero__pic" style="margin:0">
+        <div class="frame"><video id="hero-video" src="assets/work/dino.mp4" poster="assets/work/dino.jpg" muted loop playsinline preload="auto" aria-label="Fragment uit de 3D-animatie DINO: een Lego-figuur in een warm verlichte kamer"></video></div>
+      </figure>
     </div>
   </section>
 
-  <!-- STAGE 3: na het blauw volgt het witte "Over mij" met foto (geen terugschuif-animatie) -->
-  <!-- STAGE 3: na het blauw volgt het witte "Over mij": foto links (sticky op desktop), tekst en feiten rechts in een kolom -->
-  <section class="about" id="over-mij" aria-labelledby="over-title">
-    <div class="container about__grid">
-      <div class="about__media">
-        <img class="about__photo" src="../nick.jpg" alt="Portretfoto van Nick Schippers" width="928" height="1152" loading="lazy">
-      </div>
-      <div class="about__body">
-        <h2 id="over-title">Over mij</h2>
-        <p class="lead">Ik studeer Mediavormgeving (MBO&nbsp;4) aan het GLR en richt me op 3D en animatie.</p>
-        <p class="soft-p">Ik woon in Delfgauw, vlak bij Delft. Naast school heb ik Keywork, waarmee ik websites ontwerp voor lokale ondernemers.</p>
+  <section id="werk" aria-labelledby="werk-title">
+    <div class="work-head">
+      <div class="wrap">
+        <h2 id="werk-title">Werk</h2>
+        <p>De projecten waar ik het meest trots op ben, van 3D-animatie tot websites.</p>
       </div>
     </div>
-    <div class="container about__more">
-      <h2 class="about__more-title" id="kort-title">In het kort</h2>
-      <dl class="kort" aria-labelledby="kort-title">
-        <div class="kort__row">
-          <dt>Wat ik zoek</dt>
-          <dd><strong>Stage</strong> <span class="soft">· 4 dagen per week (feb – jun 2027)</span></dd>
-        </div>
-        <div class="kort__row">
-          <dt>Wat ik maak</dt>
-          <dd><strong>3D-animatie, motion design, VFX, posters en grafisch ontwerp.</strong></dd>
-        </div>
-        <div class="kort__row">
-          <dt>Ervaring</dt>
-          <dd>
-            <p><strong>Studio Convex, Delft</strong> <span class="soft">· stage (2026 – nu)</span></p>
-            <p>Online en hybride events organiseren, graphics ontwerpen, animaties maken en visuals samenstellen.</p>
-            <p class="kort__gap"><strong>Keywork Design</strong> <span class="soft">· eigen bedrijf (2026 – nu)</span></p>
-            <p>Websites ontwerpen voor lokale ondernemers. <a href="https://keywork-rosy.vercel.app/">Bekijk de site</a></p>
-          </dd>
-        </div>
-        <div class="kort__row">
-          <dt>Opleiding</dt>
-          <dd>
-            <p><strong>Grafisch Lyceum Rotterdam</strong> <span class="soft">(2024 – 2027)</span></p>
-            <p>MBO 4 Mediavormgever</p>
-          </dd>
-        </div>
-        <div class="kort__row">
-          <dt>Software</dt>
-          <dd><strong>Blender, Unity, After Effects, Premiere Pro, Illustrator, Photoshop</strong> <span class="soft">(gecertificeerd)</span></dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="closer" id="contact" aria-labelledby="contact-title">
-    <div class="container closer__grid">
-      <h2 id="contact-title">Laten we kennismaken</h2>
-      <div class="closer__body">
-        <p>Heb je een stageplek of een vraag? Stuur me een mail.</p>
-        <a class="closer__mail" href="mailto:nickangelo2007@gmail.com">nickangelo2007@gmail.com</a>
-        <a class="closer__cv" href="assets/cv/Nick-Schippers-CV.pdf" download="Nick-Schippers-CV.pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Download mijn cv (PDF)</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pop-up "Al mijn werk": gevuld uit PROJECTS -->
-  <dialog class="modal" id="work-modal" aria-labelledby="work-modal-title">
-    <div class="modal__scroll">
-      <div class="modal__bar">
-        <h2 class="modal__title" id="work-modal-title">Al mijn werk</h2>
-        <button class="btn modal__close" type="button" data-close aria-label="Sluiten">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
-        </button>
-      </div>
-      <div class="modal__body">
-        <p class="modal__lead">Klik op een project voor het hele verhaal.</p>
-        <ul class="modal-grid" id="work-modal-grid"></ul>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Pop-up projectpagina: gevuld uit PROJECTS -->
-  <dialog class="modal modal--project" id="project-modal" aria-labelledby="project-title">
-    <div class="modal__scroll">
-      <div class="modal__bar">
-        <button class="btn modal__back" type="button" data-back><span data-back-label>Terug naar al mijn werk</span></button>
-        <button class="btn modal__close" type="button" data-close aria-label="Sluiten">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
-        </button>
-      </div>
-      <div class="modal__body">
-        <article class="project">
-          <div class="project__hero" data-hero></div>
-          <header class="project__head">
-            <h2 id="project-title" data-title>Project</h2>
-            <p class="project__meta" data-meta></p>
-          </header>
-          <div class="project__story">
-            <section class="project__part" aria-labelledby="part-idea"><h3 id="part-idea">Het idee</h3><div class="project__text" data-idea></div></section>
-            <section class="project__part" aria-labelledby="part-process"><h3 id="part-process">Hoe ik het maakte</h3><div class="project__text" data-process></div></section>
-            <section class="project__part" aria-labelledby="part-result"><h3 id="part-result">Resultaat</h3><div class="project__text" data-result></div></section>
+    <div id="projects" class="stack">
+      <section class="more" id="meer-werk" aria-labelledby="meer-title">
+        <div class="wrap more__band">
+          <div>
+            <h2 id="meer-title">Meer werk</h2>
+            <p>Kleinere opdrachten en losse stukken: logo's, drukwerk en presentaties.</p>
           </div>
-          <section data-gallery-wrap aria-labelledby="part-gallery">
-            <h3 class="sr-only" id="part-gallery">Meer beelden</h3>
-            <ul class="project__gallery" data-gallery></ul>
-          </section>
-        </article>
+          <button class="btn" type="button" id="open-more" aria-haspopup="dialog" aria-controls="more-dlg">Bekijk meer werk</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+
+
+  <section class="about" id="over-mij" aria-labelledby="over-title">
+    <div class="wrap">
+      <div class="about__grid">
+        <div class="frame"><img class="about__photo" src="assets/nick.jpg" alt="Portretfoto van Nick Schippers" width="928" height="1152" loading="lazy"></div>
+        <div class="about__body">
+          <h2 id="over-title">Hoi, ik ben Nick</h2>
+          <p class="about__lead">Ik studeer Mediavormgeving (MBO&nbsp;4) aan het Grafisch Lyceum Rotterdam en richt me op 3D en animatie.</p>
+          <p>Ik woon in Delfgauw, vlak bij Delft. Naast school heb ik Keywork, waarmee ik websites ontwerp voor lokale ondernemers.</p>
+        </div>
+      </div>
+
+      <div class="kort">
+        <h3 id="kort-title" style="font-size:var(--t3)">In het kort</h3>
+        <dl aria-labelledby="kort-title">
+          <div><dt>Wat ik zoek</dt><dd>Een stage van vier dagen per week, van februari tot en met juni 2027.</dd></div>
+          <div><dt>Wat ik maak</dt><dd>3D-animatie, motion design, VFX, posters en grafisch ontwerp.</dd></div>
+          <div>
+            <dt>Ervaring</dt>
+            <dd>
+              <p><b>Studio Convex in Delft</b>, stage sinds 2026. Ik organiseer online en hybride events, ontwerp graphics, maak animaties en stel visuals samen.</p>
+              <p><b>Keywork Design</b>, mijn eigen bedrijf sinds 2026. Ik ontwerp websites voor lokale ondernemers. <a href="https://keywork-rosy.vercel.app/">Bekijk de site</a></p>
+            </dd>
+          </div>
+          <div><dt>Opleiding</dt><dd>MBO 4 Mediavormgever aan het Grafisch Lyceum Rotterdam, van 2024 tot 2027.</dd></div>
+          <div><dt>Software</dt><dd>Gecertificeerd in Blender, Unity, After Effects, Premiere Pro, Illustrator en Photoshop.</dd></div>
+        </dl>
       </div>
     </div>
-  </dialog>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Laten we kennismaken</h2>
+      <div class="contact__body">
+        <p>Heb je een stageplek of een vraag? Stuur me een mail.</p>
+        <a class="contact__mail" href="mailto:nickangelo2007@gmail.com">nickangelo2007@gmail.com</a>
+        <a class="btn btn-white" href="assets/cv/Nick-Schippers-CV.pdf" download="Nick-Schippers-CV.pdf">Download mijn cv (PDF)</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer__cols">
-      <div class="footer__col">
-        <h2 class="footer__label">Contact</h2>
-        <ul>
-          <li><a href="mailto:nickangelo2007@gmail.com">nickangelo2007@gmail.com</a></li>
-          <li><a href="assets/cv/Nick-Schippers-CV.pdf" download="Nick-Schippers-CV.pdf">Download cv (PDF)</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h2 class="footer__label">Online</h2>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/nick-schippers-48a572421" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opent in nieuw tabblad)</span></a></li>
-          <li><a href="https://paa.ge/nick_schippers/en" target="_blank" rel="noopener">Instagram &amp; meer<span class="sr-only"> (opent in nieuw tabblad)</span></a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h2 class="footer__label">Mijn bedrijf</h2>
-        <ul>
-          <li><a href="https://keywork-rosy.vercel.app/" target="_blank" rel="noopener">Keywork Design<span class="sr-only"> (opent in nieuw tabblad)</span></a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h2 class="footer__label">Locatie</h2>
-        <p>Regio Den Haag<br>Delfgauw</p>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>&copy; 2026 Nick Schippers</span>
-      <a href="#top">Terug naar boven</a>
-    </div>
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="#top">Nick Schippers</a>
+    <span>Delfgauw, regio Den Haag</span>
+    <a href="https://www.linkedin.com/in/nick-schippers-48a572421" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opent in nieuw tabblad)</span></a>
+    <a href="https://paa.ge/nick_schippers/en" target="_blank" rel="noopener">Instagram en meer<span class="sr"> (opent in nieuw tabblad)</span></a>
+    <a href="https://keywork-rosy.vercel.app/" target="_blank" rel="noopener">Keywork Design<span class="sr"> (opent in nieuw tabblad)</span></a>
+    <span>&copy; 2026 Nick Schippers</span>
   </div>
 </footer>
 
-<script>
-(function () {
-  'use strict';
-  var root = document.documentElement;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  root.classList.add('js');
-  if (!reduceMotion) root.classList.add('anim');
-  if (!(window.CSS && CSS.supports && (CSS.supports('background-clip', 'text') || CSS.supports('-webkit-background-clip', 'text')))) root.classList.add('no-clip-text');
+<dialog class="dlg dlg--more" id="more-dlg" aria-labelledby="more-dlg-title">
+  <div class="dlg__scroll">
+    <div class="dlg__bar">
+      <h2 id="more-dlg-title">Meer werk</h2>
+      <button class="btn btn-white" type="button" data-close>Sluiten</button>
+    </div>
+    <div class="dlg__body">
+      <p class="more-empty">Klik op een project voor het hele verhaal.</p>
+      <ul class="mosaic" id="mosaic"></ul>
+    </div>
+  </div>
+</dialog>
 
-  /* ======================================================================
-     PROJECTS: alle inhoud van de top 5, "Al mijn werk" en de projectpagina's.
-     Leeg = op de pagina staat "Mijn top 5 volgt binnenkort."
-     - De eerste 5 projecten vormen de top 5 (zelfde volgorde) en komen
-       vanzelf een voor een in beeld bij het scrollen.
-     - "Bekijk al mijn werk" verschijnt pas bij meer dan 5 projecten.
-     - media / gallery: pad naar een bestand in assets/work/ (.jpg/.png of .mp4, 16:9).
-     - alt: korte beschrijving van het hoofdbeeld (voor schermlezers).
-     - idea / process / result: een of meer alinea's.
-     Voorbeeld (haal de // weg en vul in):
-     // {
-     //   title: 'Naam van het project',
-     //   desc: 'Een zin over wat je hebt gemaakt en waarmee.',
-     //   meta: '2026 · Schoolopdracht · Blender, After Effects',
-     //   media: 'assets/work/project-1.mp4', alt: 'Korte beschrijving van het beeld',
-     //   idea: ['Wat was de opdracht en voor wie maakte je het?'],
-     //   process: ['Hoe pakte je het aan?'],
-     //   result: ['Wat is het geworden?'],
-     //   gallery: ['assets/work/project-1-a.jpg', 'assets/work/project-1-b.jpg']
-     // },
-     ====================================================================== */
-  var PROJECTS = [
-    {
-      title: 'DINO',
+<dialog class="dlg" id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg__scroll">
+    <div class="dlg__bar">
+      <div class="dlg__bar-l">
+        <button class="btn dlg__back" type="button" data-back hidden>Terug</button>
+        <h2 id="dlg-title">Project</h2>
+      </div>
+      <button class="btn btn-white" type="button" data-close>Sluiten</button>
+    </div>
+    <div class="dlg__body">
+      <div class="dlg__hero frame" data-hero></div>
+      <div><p class="dlg__kind" data-kind></p><div data-desc></div></div>
+      <div class="story">
+        <section><h3>Het idee</h3><div data-idea></div></section>
+        <section><h3>Hoe ik het maakte</h3><div data-process></div></section>
+        <section><h3>Resultaat</h3><div data-result></div></section>
+      </div>
+      <ul class="gallery" data-gallery></ul>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/meer-werk.js"></script>
+<script>
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Inhoud. idea / process / result: vul je eigen tekst in; leeg = er staat een [plek voor tekst]. */
+  const PROJECTS = [
+    { cls: 'p-dino', side: 'proj--l', title: 'DINO',
+      kind: '3D-animatie van 11 seconden',
       desc: 'Een korte 3D-animatie met Lego-figuren. Hij lijkt op stop motion, maar is volledig in 3D gemaakt.',
-      meta: '3D-animatie · 11 seconden',
-      media: 'assets/work/dino.mp4',
-      alt: 'Een Lego-dinosaurus in warm licht, uit de 3D-animatie DINO'
-    },
-    {
-      title: 'Beethoven Summit',
+      media: 'assets/work/dino.mp4', alt: 'Een Lego-figuur in warm licht, uit de 3D-animatie DINO' },
+    { cls: 'p-beet', side: 'proj--r', title: 'Beethoven Summit',
+      kind: 'Eventbeelden: motion design en grafisch ontwerp',
       desc: 'De beelden voor een evenement over chip-talent: presentaties, plattegrond, menukaart en een animatie op de achtergrond.',
-      meta: 'Eventbeelden · Motion design en grafisch ontwerp',
-      media: 'assets/work/beethoven.mp4',
-      alt: 'Het Beethoven-logo met een afstudeerhoed op een groene verloop-achtergrond met printplaatlijnen',
-      gallery: [
-        'assets/work/beethoven-plattegrond.jpg',
-        'assets/work/beethoven-netpresenter-1.jpg',
-        'assets/work/beethoven-netpresenter-2.jpg',
-        'assets/work/beethoven-menukaart.jpg'
-      ]
-    },
-    {
-      title: 'Crystalloids promo',
+      media: 'assets/work/beethoven.mp4', alt: 'Het Beethoven-logo op een groene achtergrond met printplaatlijnen', strip: true, pos: '0% 50%',
+      gallery: ['assets/work/beethoven-plattegrond.jpg', 'assets/work/beethoven-netpresenter-1.jpg', 'assets/work/beethoven-netpresenter-2.jpg', 'assets/work/beethoven-menukaart.jpg'] },
+    { cls: 'p-crys', side: 'proj--l', title: 'Crystalloids promo',
+      kind: 'Promovideo van 45 seconden',
       desc: 'Een korte promovideo voor Crystalloids, met geanimeerde tekst en lijnen.',
-      meta: 'Promovideo · 45 seconden · Motion design',
-      media: 'assets/work/crystalloids.mp4',
-      alt: 'Witte achtergrond met het Crystalloids-logo en de tekst "Build your future. Build with Crystalloids."'
-    },
-    {
-      title: 'De Regentessekamer',
-      desc: 'Een nieuw ontwerp voor de website van De Regentessekamer in Delft.',
-      meta: 'Websiteontwerp · Make-over',
-      media: 'assets/work/regentessekamer.jpg',
-      alt: 'Bovenkant van de nieuwe website van De Regentessekamer',
-      gallery: [
-        'assets/work/regentessekamer-nieuw.jpg',
-        'assets/work/regentessekamer-oud.jpg'
-      ]
-    },
-    {
-      title: 'SDV Hackathon 2026',
+      media: 'assets/work/crystalloids.mp4', alt: 'Het Crystalloids-logo met de tekst Build your future. Build with Crystalloids.' },
+    { cls: 'p-regen', side: 'proj--r', title: 'De Regentessekamer',
+      kind: 'Websiteontwerp, een make-over',
+      desc: 'Een nieuw ontwerp voor de website van De Regentessekamer in Delft. Sleep de schuif om de oude en de nieuwe site te vergelijken.',
+      before: 'assets/work/regentessekamer-oud.jpg', after: 'assets/work/regentessekamer-nieuw.jpg',
+      media: 'assets/work/regentessekamer.jpg', alt: 'Bovenkant van de nieuwe website van De Regentessekamer',
+      gallery: ['assets/work/regentessekamer-nieuw.jpg', 'assets/work/regentessekamer-oud.jpg'] },
+    { cls: 'p-sdv', side: 'proj--l', title: 'SDV Hackathon 2026',
+      kind: 'Logo-animatie van 20 seconden',
       desc: 'Een geanimeerd logo voor de Eclipse SDV Hackathon in Friedrichshafen, waarbij de lijnen zich opbouwen in neon.',
-      meta: 'Logo-animatie · 20 seconden · Motion design',
-      media: 'assets/work/sdv-hackathon.mp4',
-      alt: 'Het geanimeerde logo van de SDV Hackathon 2026'
-    }
+      media: 'assets/work/sdv-hackathon.mp4', alt: 'Het geanimeerde logo van de SDV Hackathon 2026' }
   ];
 
-  PROJECTS = PROJECTS.filter(function (p) { return p && p.title && !/^Project \d+$/.test(p.title); });
-
-  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-  var easeInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-
-  /* ---------- Scroll sequence ---------- */
-  var stage = document.getElementById('top');
-  var pin = document.getElementById('pin');
-  var navLinks = [].slice.call(document.querySelectorAll('.site-nav a'));
-  var introT = 1;            /* 0..1 progress of the intro wipe; 1 = done */
-  var ticking = false;
-
-  /* Resting edge of the blue field: exactly between the two p's of "Schippers".
-     Measured from the real text so it holds at every screen size and font. */
-  var cssBase = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--base')) || .4; };
-  var measuredBase = null;
-  function measureBase() {
-    try {
-      var el = document.querySelector('.layer--white .name span:last-child');
-      var node = el && el.firstChild;
-      if (!node) { measuredBase = null; return; }
-      var i = node.data.indexOf('pp');
-      if (i < 0) { measuredBase = null; return; }
-      var range = document.createRange();
-      range.setStart(node, i + 1); range.setEnd(node, i + 2);   /* the second p */
-      var left = range.getBoundingClientRect().left;   /* origin of the second p */
-      var W = window.innerWidth;
-      /* Use the real letter shapes: middle of the gap between the ink of the first p and the ink of the second p */
-      var mid = left;
-      var cs = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');
-      ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      var m = ctx.measureText('p');
-      var ls = parseFloat(cs.letterSpacing) || 0;
-      var origin1 = left - (m.width + ls);                 /* origin of the first p */
-      var inkRight1 = origin1 + m.actualBoundingBoxRight;  /* right edge of the first p */
-      var inkLeft2 = left - m.actualBoundingBoxLeft;       /* left edge of the second p */
-      if (isFinite(inkRight1) && isFinite(inkLeft2)) mid = (inkRight1 + inkLeft2) / 2;
-      measuredBase = mid > 0 && mid < W ? mid / W : null;
-    } catch (e) { measuredBase = null; }
-  }
-  var baseEdge = function () { return measuredBase || cssBase(); };
-
-  function update() {
-    ticking = false;
-    var W = window.innerWidth;
-    var base = baseEdge() * introT;
-    /* Stage 1: field grows from its resting edge to the full width while the pin holds */
-    var travel = stage.offsetHeight - pin.offsetHeight;
-    var s = 0;
-    if (travel > 0) s = clamp(-stage.getBoundingClientRect().top / travel);
-    var edge = base + (1 - base) * easeInOut(s);
-    pin.style.setProperty('--edge', edge.toFixed(4));
-    /* Nav links turn white once the field edge passes them */
-    navLinks.forEach(function (a) {
-      var r = a.getBoundingClientRect();
-      a.style.setProperty('--split', (edge * W - r.left).toFixed(1) + 'px');
-      a.classList.toggle('on-blue', edge * W > r.left + r.width / 2);
-    });
-  }
-  function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', function () { measureBase(); requestUpdate(); });
-  measureBase();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measureBase(); requestUpdate(); });
-
-  /* ---------- Intro: name in blue on white, then the field wipes in over it ---------- */
-  if (!reduceMotion && window.scrollY < 10 && !location.hash) {
-    introT = 0;
-    pin.classList.add('intro');
-    update();
-    var start = null, DELAY = 450, DUR = 1150;
-    requestAnimationFrame(function () { pin.classList.add('is-name'); });
-    var step = function (now) {
-      if (start === null) start = now;
-      introT = easeOut(clamp((now - start - DELAY) / DUR));
-      update();
-      if (introT < 1) requestAnimationFrame(step);
-      else pin.classList.remove('intro', 'is-name');
-    };
-    requestAnimationFrame(step);
-  } else {
-    update();
-  }
-
-  /* ---------- Reveal on scroll ----------
-     Checked on scroll (not IntersectionObserver): the clip-path wipe makes
-     the element's visible area zero, which an observer would never report. */
-  var pending = [];
-  var checkReveals = function () {
-    if (!pending.length) return;
-    var H = window.innerHeight;
-    pending = pending.filter(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < H * 0.96 && r.bottom > 0) { el.classList.add('is-in'); return false; }
-      return true;
-    });
-  };
-  var observe = function (el) {
-    if (reduceMotion) { el.classList.add('is-in'); return; }
-    pending.push(el);
-  };
-  window.addEventListener('scroll', function () { requestAnimationFrame(checkReveals); }, { passive: true });
-  window.addEventListener('resize', checkReveals);
-
-  /* ---------- Media + tiles ---------- */
-  var isVideo = function (path) { return /\.(mp4|webm|mov)(\?.*)?$/i.test(path); };
-  var makeMedia = function (path, alt, opts) {
-    opts = opts || {};
-    if (!path) return null;
-    var el;
-    if (isVideo(path)) {
-      el = document.createElement('video');
-      el.muted = true; el.loop = true; el.playsInline = true;
-      el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
-      el.preload = 'metadata';
-      el.poster = path.replace(/\.mp4$/i, '.jpg');   /* optional still next to the video; shown until it plays */
-      if (opts.controls) { el.controls = true; if (!reduceMotion) el.autoplay = true; }
-      if (alt) el.setAttribute('aria-label', alt);
-      el.src = path;
-      return el;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const media = (src, alt, opts = {}) => {
+    let m;
+    if (/\.mp4$/i.test(src)) {
+      m = document.createElement('video');
+      m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'metadata';
+      m.setAttribute('muted', ''); m.setAttribute('playsinline', '');
+      m.poster = src.replace(/\.mp4$/i, '.jpg');
+      m.setAttribute('aria-label', alt);
+      if (opts.controls) { m.controls = true; if (!reduce) m.autoplay = true; }
+      m.src = src;
+    } else {
+      m = document.createElement('img'); m.src = src; m.alt = alt; m.loading = 'lazy'; m.decoding = 'async';
     }
-    el = document.createElement('img');
-    el.src = path; el.alt = alt || ''; el.decoding = 'async';
-    if (opts.lazy) el.loading = 'lazy';
-    return el;
+    return m;
   };
-  var hoverPlay = function (box) {
-    var v = box.querySelector('video');
-    if (!v || reduceMotion) return;
-    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    var stop = function () { v.pause(); };
-    box.addEventListener('mouseenter', play); box.addEventListener('mouseleave', stop);
-    box.addEventListener('focusin', play); box.addEventListener('focusout', stop);
-  };
-  var titleButton = function (p, i) {
-    var btn = document.createElement('button');
-    btn.className = 'tile__link'; btn.type = 'button'; btn.textContent = p.title;
-    btn.setAttribute('data-project', String(i)); btn.setAttribute('aria-haspopup', 'dialog');
-    return btn;
-  };
-  /* Top 5 row on blue */
-  var makeRow = function (p, i) {
-    var li = document.createElement('li');
-    li.setAttribute('data-reveal', '');
-    var row = document.createElement('article'); row.className = 'row';
-    var num = document.createElement('span'); num.className = 'row__num'; num.textContent = '0' + (i + 1);
-    num.setAttribute('aria-hidden', 'true');
-    var text = document.createElement('div'); text.className = 'row__text';
-    var h = document.createElement('h3'); h.className = 'row__title'; h.appendChild(titleButton(p, i));
-    text.appendChild(h);
-    if (p.desc) { var d = document.createElement('p'); d.className = 'row__desc'; d.textContent = p.desc; text.appendChild(d); }
-    if (p.meta) { var m = document.createElement('p'); m.className = 'row__meta'; m.textContent = p.meta; text.appendChild(m); }
-    row.appendChild(num); row.appendChild(text);
-    var media = makeMedia(p.media, p.alt || p.title, { lazy: true });
-    if (media) { var box = document.createElement('div'); box.className = 'row__media'; box.appendChild(media); row.appendChild(box); }
-    li.appendChild(row);
-    hoverPlay(row);
-    return li;
-  };
-  /* Tile for the "Al mijn werk" pop-up */
-  var makeTile = function (p, i) {
-    var li = document.createElement('li');
-    var tile = document.createElement('article'); tile.className = 'tile';
-    var m = makeMedia(p.media, p.alt || p.title, { lazy: true });
-    if (m) { var media = document.createElement('div'); media.className = 'tile__media'; media.appendChild(m); tile.appendChild(media); }
-    var text = document.createElement('div'); text.className = 'tile__text';
-    var h = document.createElement('h3'); h.className = 'tile__title'; h.appendChild(titleButton(p, i));
-    text.appendChild(h);
-    if (p.desc) { var d = document.createElement('p'); d.className = 'tile__desc'; d.textContent = p.desc; text.appendChild(d); }
-    tile.appendChild(text); li.appendChild(tile);
-    hoverPlay(tile);
-    return li;
+  const knobSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 2 10l5 5M13 5l5 5-5 5"/></svg>';
+  const slider = (p) => {
+    const ba = el('div', 'ba');
+    const b = el('img'); b.src = p.before; b.alt = 'De oude website van De Regentessekamer';
+    const a = el('img', 'ba-a'); a.src = p.after; a.alt = 'De nieuwe website van De Regentessekamer';
+    const input = el('input'); input.type = 'range'; input.min = 0; input.max = 100; input.value = 50;
+    input.setAttribute('aria-label', 'Vergelijk de oude en de nieuwe website');
+    input.setAttribute('aria-valuetext', 'Midden');
+    const line = el('div', 'ba-line'); const knob = el('span', 'knob'); knob.innerHTML = knobSvg; line.appendChild(knob);
+    ba.append(b, a, el('span', 'ba-tag ba-tag-b', 'Voor'), el('span', 'ba-tag ba-tag-a', 'Na'), input, line);
+    input.addEventListener('input', () => {
+      ba.style.setProperty('--pos', input.value + '%');
+      input.setAttribute('aria-valuetext', input.value < 15 ? 'Vooral de nieuwe site' : input.value > 85 ? 'Vooral de oude site' : input.value + ' procent');
+    });
+    return ba;
   };
 
-  var top5 = document.getElementById('top5');
-  var openWorkBtn = document.getElementById('open-work');
-  if (PROJECTS.length) {
-    document.getElementById('work-empty').remove();
-    var intro = document.getElementById('work-intro');
-    intro.hidden = false; intro.setAttribute('data-reveal', 'fade'); intro.style.setProperty('--i', 1);
-    PROJECTS.slice(0, 5).forEach(function (p, i) { top5.appendChild(makeRow(p, i)); });
-    top5.hidden = false;
-    if (PROJECTS.length > 5) openWorkBtn.hidden = false;
-  }
-
-  document.querySelectorAll('[data-stagger]').forEach(function (group) {
-    group.querySelectorAll('[data-reveal]').forEach(function (el, i) { el.style.setProperty('--i', i); });
+  const box = document.getElementById('projects');
+  PROJECTS.forEach((p, i) => {
+    const sec = el('article', `proj ${p.cls} ${p.side} ${p.before ? 'proj--split' : 'proj--bleed'}`);
+    sec.setAttribute('aria-labelledby', 'proj-' + i);
+    const wrap = el('div', 'wrap'), grid = el('div', 'proj__grid');
+    const mbox = el('div', 'proj__media frame');
+    mbox.appendChild(p.before ? slider(p) : media(p.media, p.alt));
+    if (p.pos) mbox.firstChild.style.objectPosition = p.pos;
+    const text = el('div', 'proj__text');
+    const h = el('h2', '', p.title); h.id = 'proj-' + i;
+    const btn = el('button', 'btn btn-white', 'Lees meer');
+    btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-describedby', 'proj-' + i);
+    btn.addEventListener('click', () => openProject(p, btn));
+    text.append(h, el('p', 'proj__kind', p.kind), el('p', '', p.desc), btn);
+    grid.append(mbox, text); wrap.appendChild(grid);
+    if (p.strip && p.gallery) {
+      const strip = el('ul', 'proj__strip');
+      p.gallery.forEach((g, n) => { const li = el('li'); li.appendChild(media(g, `${p.title}, beeld ${n + 2}`)); strip.appendChild(li); });
+      wrap.appendChild(strip);
+    }
+    sec.appendChild(wrap); box.insertBefore(sec, document.getElementById('meer-werk'));
   });
-  document.querySelectorAll('[data-reveal]').forEach(observe);
-  checkReveals();
 
-  /* ---------- Pop-ups ---------- */
-  var workModal = document.getElementById('work-modal');
-  var projectModal = document.getElementById('project-modal');
-  if (PROJECTS.length && typeof workModal.showModal === 'function') {
-    var grid = document.getElementById('work-modal-grid');
-    PROJECTS.forEach(function (p, i) { grid.appendChild(makeTile(p, i)); });
 
-    var triggers = new WeakMap();
-    var syncLock = function () { root.classList.toggle('modal-open', workModal.open || projectModal.open); };
-    var openDialog = function (dlg, trigger) {
-      triggers.set(dlg, trigger || document.activeElement);
-      if (!dlg.open) dlg.showModal();
-      dlg.querySelector('.modal__scroll').scrollTop = 0;
-      syncLock();
-    };
-    [workModal, projectModal].forEach(function (dlg) {
-      dlg.addEventListener('close', function () {
-        syncLock();
-        var t = triggers.get(dlg);
-        if (t && document.contains(t) && typeof t.focus === 'function') t.focus({ preventScroll: true });
-      });
-      dlg.querySelectorAll('[data-close]').forEach(function (b) {
-        b.addEventListener('click', function () { dlg.close(); });
-      });
-      var downOnBackdrop = false;
-      dlg.addEventListener('pointerdown', function (e) { downOnBackdrop = e.target === dlg; });
-      dlg.addEventListener('click', function (e) {
-        if (e.target === dlg && downOnBackdrop) dlg.close();
-        downOnBackdrop = false;
-      });
-    });
+  /* Meer werk: tegels uit assets/meer-werk.js, in een pop-up */
+  const MORE = Array.isArray(window.MEER_WERK) ? window.MEER_WERK.filter(m => m && m.title && m.media) : [];
+  const moreDlg = document.getElementById('more-dlg');
+  const mosaic = document.getElementById('mosaic');
+  const openMore = document.getElementById('open-more');
+  if (!MORE.length) document.getElementById('meer-werk').hidden = true;
+  MORE.forEach(m => {
+    const li = el('li');
+    const art = el('article', 'piece');
+    const fr = el('div', 'frame');
+    const thumb = /\.mp4$/i.test(m.media) ? m.media.replace(/\.mp4$/i, '.jpg') : m.media;
+    const img = el('img', 'piece__img' + (m.logo ? ' piece__logo' : '')); img.src = thumb; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    fr.appendChild(img);
+    const h = el('h3'); const b = el('button', 'piece__btn', m.title); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', () => openProject(m, b, true));
+    h.appendChild(b);
+    art.append(fr, h);
+    if (m.kind) art.appendChild(el('p', 'piece__kind', m.kind));
+    li.appendChild(art); mosaic.appendChild(li);
+  });
+  let moreTrigger = null;
+  openMore.addEventListener('click', () => {
+    moreTrigger = openMore;
+    moreDlg.showModal(); moreDlg.querySelector('.dlg__scroll').scrollTop = 0;
+    document.documentElement.classList.add('locked');
+  });
+  moreDlg.querySelector('[data-close]').addEventListener('click', () => moreDlg.close());
+  moreDlg.addEventListener('click', e => { if (e.target === moreDlg) moreDlg.close(); });
+  moreDlg.addEventListener('close', () => {
+    if (!document.getElementById('dlg').open) document.documentElement.classList.remove('locked');
+    moreTrigger?.focus({ preventScroll: true });
+  });
 
-    var q = function (sel) { return projectModal.querySelector(sel); };
-    var fillText = function (box, paras) {
-      box.textContent = '';
-      [].concat(paras || []).forEach(function (t) {
-        var p = document.createElement('p'); p.textContent = t; box.appendChild(p);
-      });
-      box.closest('.project__part').hidden = !box.childNodes.length;
-    };
-    var renderProject = function (p) {
-      var hero = q('[data-hero]');
-      hero.textContent = '';
-      var m = makeMedia(p.media, p.alt || p.title, { controls: true });
-      hero.hidden = !m;
-      if (m) hero.appendChild(m);
-      q('[data-title]').textContent = p.title;
-      q('[data-meta]').textContent = p.meta || '';
-      q('[data-meta]').hidden = !p.meta;
-      fillText(q('[data-idea]'), p.idea);
-      fillText(q('[data-process]'), p.process);
-      fillText(q('[data-result]'), p.result);
-      var gal = q('[data-gallery]');
-      var shots = (p.gallery || []).filter(Boolean);
-      gal.textContent = '';
-      gal.classList.toggle('is-odd', shots.length % 2 === 1);
-      q('[data-gallery-wrap]').hidden = shots.length === 0;
-      shots.forEach(function (src, n) {
-        var li = document.createElement('li'); li.className = 'project__shot';
-        li.appendChild(makeMedia(src, p.title + ', beeld ' + (n + 2), { lazy: true }));
-        gal.appendChild(li);
+  /* Stapel: een project dat hoger is dan het scherm scrolt eerst helemaal door voordat het blijft staan */
+  const cards = [...box.children];
+  const headH = () => document.querySelector('.head').offsetHeight;
+  const fitStack = () => {
+    const room = window.innerHeight - headH();
+    cards.forEach(c => { const h = c.offsetHeight; c.style.setProperty('--stick', (h > room ? headH() + room - h : headH()) + 'px'); });
+  };
+  fitStack();
+  window.addEventListener('resize', fitStack);
+  window.addEventListener('load', fitStack);
+
+  /* Video's spelen alleen als hun project echt zichtbaar is, niet als het al bedekt is */
+  const vids = [...document.querySelectorAll('.proj__media video')];
+  if (reduce) vids.forEach(v => { v.controls = true; });
+  else {
+    const checkVids = () => {
+      vids.forEach(v => {
+        const card = v.closest('.proj'), next = card.nextElementSibling;
+        const r = v.getBoundingClientRect();
+        const coverTop = next ? Math.min(next.getBoundingClientRect().top, window.innerHeight) : window.innerHeight;
+        const seen = Math.min(r.bottom, coverTop) - Math.max(r.top, headH());
+        if (seen > r.height * 0.45) { if (v.paused) v.play()?.catch(() => {}); } else if (!v.paused) v.pause();
       });
     };
-    var openProject = function (index, trigger) {
-      var p = PROJECTS[index];
-      if (!p) return;
-      renderProject(p);
-      q('[data-back-label]').textContent = workModal.open ? 'Terug naar al mijn werk' : 'Terug';
-      openDialog(projectModal, trigger);
-    };
-    q('[data-back]').addEventListener('click', function () { projectModal.close(); });
-    projectModal.addEventListener('close', function () {
-      projectModal.querySelectorAll('video').forEach(function (v) { v.pause(); });
-      q('[data-hero]').textContent = '';
-    });
-    openWorkBtn.addEventListener('click', function () { openDialog(workModal, openWorkBtn); });
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('.tile__link[data-project]');
-      if (b) openProject(parseInt(b.getAttribute('data-project'), 10), b);
-    });
+    let vt = false;
+    window.addEventListener('scroll', () => { if (!vt) { vt = true; requestAnimationFrame(() => { vt = false; checkVids(); }); } }, { passive: true });
+    checkVids();
   }
-})();
+
+  /* Hero-video */
+  const hv = document.getElementById('hero-video');
+  if (reduce) hv.controls = true;
+  else hv.play()?.catch(() => {});
+
+  /* Actieve link in de kopbalk */
+  const links = [...document.querySelectorAll('.nav a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  const setActive = () => {
+    const y = window.innerHeight * 0.35; let cur = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= y) cur = i; });
+    links.forEach((a, i) => { a.classList.toggle('is-active', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  window.addEventListener('scroll', () => requestAnimationFrame(setActive), { passive: true });
+  setActive();
+
+  /* Projectpagina */
+  const dlg = document.getElementById('dlg');
+  const q = s => dlg.querySelector(s);
+  let lastTrigger = null;
+  const fill = (node, paras, hint) => {
+    node.textContent = '';
+    if (paras && paras.length) paras.forEach(t => node.appendChild(el('p', '', t)));
+    else node.appendChild(el('p', 'todo', `[plek voor tekst: ${hint}]`));
+  };
+  function showDlg() {
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    q('.dlg__scroll').scrollTop = 0;
+    document.documentElement.classList.add('locked');
+    vids.forEach(v => v.pause());
+  }
+  function openProject(p, trigger, fromMore) {
+    lastTrigger = trigger;
+    q('#dlg-title').textContent = p.title;
+    const projSec = trigger.closest('.proj');
+    dlg.style.setProperty('--dlg-bg', projSec ? getComputedStyle(projSec).getPropertyValue('--bg') : 'var(--blue)');
+    q('[data-back]').hidden = !fromMore;
+    const hero = q('[data-hero]'); hero.textContent = ''; hero.appendChild(media(p.media, p.alt, { controls: true }));
+    q('[data-kind]').textContent = p.kind || '';
+    q('[data-desc]').textContent = ''; if (p.desc) q('[data-desc]').appendChild(el('p', '', p.desc));
+    fill(q('[data-idea]'), p.idea, 'wat was de opdracht en voor wie maakte je het?');
+    fill(q('[data-process]'), p.process, 'hoe pakte je het aan en welke software gebruikte je?');
+    fill(q('[data-result]'), p.result, 'wat is het geworden en wat vond de opdrachtgever ervan?');
+    const gal = q('[data-gallery]'); gal.textContent = '';
+    (p.gallery || []).forEach((g, n) => { const li = el('li'); li.appendChild(media(g, `${p.title}, beeld ${n + 2}`)); gal.appendChild(li); });
+    gal.hidden = !(p.gallery && p.gallery.length);
+    showDlg();
+  }
+  q('[data-close]').addEventListener('click', () => { dlg.close(); if (!q('[data-back]').hidden) moreDlg.close(); });
+  q('[data-back]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => {
+    if (!moreDlg.open) document.documentElement.classList.remove('locked');
+    q('[data-hero] video')?.pause();
+    q('[data-hero]').textContent = '';
+    lastTrigger?.focus({ preventScroll: true });
+  });
+}
 </script>
 </body>
 </html>
