@@ -33,5 +33,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    }
   ]
 }
