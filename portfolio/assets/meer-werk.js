@@ -3,7 +3,7 @@ window.MEER_WERK = [ {
   kind: "Drukwerk, huisstijl",
   desc: "Drukwerk voor mijn eigen webdesignbedrijf Keywork Design: een posterreeks van drie A3-posters, een A5-flyer, een visitekaartje, een ansichtkaart en stickers. Alles draait om de slogan Your business, but sharper.",
   media: "assets/work/keywork-poster-1.jpg",
-  alt: "Blauwe poster met de tekst Your business, but sharper. en de prijs van 299 euro",
+  alt: "Blauwe poster met de tekst Your business, but sharper. en de prijs van 350 euro",
   contain: true,
   gallery: [ "assets/work/keywork-poster-2.jpg", "assets/work/keywork-poster-3.jpg", "assets/work/keywork-flyer-voor.jpg", "assets/work/keywork-flyer-achter.jpg", "assets/work/keywork-visitekaartje-voor.jpg", "assets/work/keywork-visitekaartje-achter.jpg", "assets/work/keywork-ansichtkaart-voor.jpg", "assets/work/keywork-ansichtkaart-achter.jpg", "assets/work/keywork-sticker-a.png", "assets/work/keywork-sticker-b.png" ],
   idea: [],
