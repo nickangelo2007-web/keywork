@@ -384,7 +384,13 @@
   function fit() {
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
     stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+    const ui = Math.min(2.6, Math.max(1, .5 / s));
+    stage.style.setProperty("--ui", ui);
+    stage.classList.toggle("compact", ui > 1.3);
+    stage.classList.toggle("tiny", ui > 2.2);
   }
+  const embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add("embed");
   addEventListener("resize", fit);
   fit();
   const canvas = document.getElementById("c");
@@ -2343,7 +2349,9 @@
     lastInteract = performance.now();
   });
   addEventListener("pointerup", () => drag = null);
+  canvas.addEventListener("pointercancel", () => drag = null);
   canvas.addEventListener("wheel", e => {
+    if (embedded && !e.ctrlKey) return;
     e.preventDefault();
     user.r = clamp(user.r + e.deltaY * .003, -1.4, 2.5);
     lastInteract = performance.now();

@@ -1,14 +1,6 @@
 {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PROJECTS = [ {
-    cls: "p-dino",
-    side: "proj--l",
-    title: "DINO",
-    kind: "3D-animatie van 11 seconden",
-    desc: "Een korte 3D-animatie met Lego-figuren. Hij lijkt op stop motion, maar is volledig in 3D gemaakt.",
-    media: "assets/work/dino.mp4",
-    alt: "Een Lego-figuur in warm licht, uit de 3D-animatie DINO"
-  }, {
     cls: "p-beet",
     side: "proj--r",
     title: "Beethoven Summit",
@@ -46,6 +38,21 @@
     desc: "Een geanimeerd logo voor de Eclipse SDV Hackathon in Friedrichshafen, waarbij de lijnen zich opbouwen in neon.",
     media: "assets/work/sdv-hackathon.mp4",
     alt: "Het geanimeerde logo van de SDV Hackathon 2026"
+  }, {
+    cls: "p-light",
+    side: "proj--r proj--embed",
+    title: "Opbouwhandleiding Pop-Up Lightbox",
+    kind: "Interactieve 3D-handleiding",
+    desc: "Een handleiding voor lichtbanner.nl die stap voor stap laat zien hoe je de opvouwbare lightbox opbouwt. Klik door de stappen en sleep om het model te draaien.",
+    embed: "assets/work/lightbox-opbouw.html",
+    embedTitle: "Interactieve 3D-opbouwhandleiding van de Pop-Up Lightbox",
+    media: "assets/work/lightbox-opbouw.jpg",
+    alt: "Een 3D-model van de opgebouwde lightbox met verlichte lichtbanner.nl-print, bij de laatste stap Stroom aan",
+    link: "assets/work/lightbox-opbouw.html",
+    linkLabel: "Open de interactieve handleiding",
+    idea: [ "Ik maakte deze handleiding tijdens mijn stage bij Studio Convex, voor lichtbanner.nl. Het doel: laten zien hoe je de opvouwbare Pop-Up Lightbox opbouwt, van de trolley tot een verlichte print." ],
+    process: [ "Ik bouwde het model en de animaties in three.js. De 15 stappen zijn gebaseerd op foto\u2019s van de echte opbouw. Met Terug en Volgende loop je door de stappen, en door te slepen draai je de camera rond het model." ],
+    result: []
   } ];
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -108,11 +115,18 @@
   };
   const box = document.getElementById("projects");
   PROJECTS.forEach((p, i) => {
-    const sec = el("article", `proj ${p.cls} ${p.side} ${p.before ? "proj--split" : "proj--bleed"}`);
+    const sec = el("article", `proj ${p.cls} ${p.side} ${p.before ? "proj--split" : p.embed ? "" : "proj--bleed"}`);
     sec.setAttribute("aria-labelledby", "proj-" + i);
     const wrap = el("div", "wrap"), grid = el("div", "proj__grid");
     const mbox = el("div", "proj__media frame");
-    mbox.appendChild(p.before ? slider(p) : media(p.media, p.alt));
+    if (p.embed) {
+      const f = el("iframe");
+      f.src = p.embed;
+      f.title = p.embedTitle || p.title;
+      f.loading = "lazy";
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin");
+      mbox.appendChild(f);
+    } else mbox.appendChild(p.before ? slider(p) : media(p.media, p.alt));
     if (p.pos) mbox.firstChild.style.objectPosition = p.pos;
     const text = el("div", "proj__text");
     const h = el("h2", "", p.title);
@@ -122,7 +136,17 @@
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-describedby", "proj-" + i);
     btn.addEventListener("click", () => openProject(p, btn));
-    text.append(h, el("p", "proj__kind", p.kind), el("p", "", p.desc), btn);
+    text.append(h, el("p", "proj__kind", p.kind), el("p", "", p.desc));
+    if (p.embed && p.link) {
+      const acts = el("div", "proj__acts");
+      const open = el("a", "btn btn-line", p.linkLabel || "Open op volledig scherm");
+      open.href = p.link;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.appendChild(el("span", "sr", " (opent in nieuw tabblad)"));
+      acts.append(btn, open);
+      text.appendChild(acts);
+    } else text.appendChild(btn);
     grid.append(mbox, text);
     wrap.appendChild(grid);
     if (p.strip && p.gallery) {
@@ -147,7 +171,7 @@
     const art = el("article", "piece");
     const fr = el("div", "frame");
     const thumb = /\.mp4$/i.test(m.media) ? m.media.replace(/\.mp4$/i, ".jpg") : m.media;
-    const img = el("img", "piece__img" + (m.logo ? " piece__logo" : ""));
+    const img = el("img", "piece__img" + (m.logo ? " piece__logo" : m.contain ? " piece__contain" : ""));
     img.src = thumb;
     img.alt = "";
     img.loading = "lazy";
