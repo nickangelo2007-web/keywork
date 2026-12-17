@@ -100,21 +100,19 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 }
 
 .hero{padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
-.hero .grid{align-items:center;row-gap:var(--s7)}
-.hero-text{grid-column:1 / span 6;display:grid;gap:var(--s5);justify-items:start}
-.hero-pic{grid-column:7 / span 6}
-.hero h1{display:grid;gap:var(--s4)}
+.hero-text{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--s6);align-items:end}
+.hero h1{grid-column:1 / span 7;display:grid;gap:var(--s4)}
 .hero .big{font-size:clamp(64px,9vw,132px);line-height:1;margin-left:-.02em}
 .hero .slogan{font-size:clamp(34px,3vw + 14px,56px);font-weight:700;color:var(--ink);letter-spacing:-.015em}
-.promise{font-weight:700;font-size:19px;color:var(--ink)}
-.promise small{display:block;font-weight:400;font-size:16px;color:var(--ink-2);margin-top:2px}
+.hero-side{grid-column:8 / span 5;display:grid;gap:var(--s4);justify-items:start;padding-left:var(--s5);border-left:3px solid var(--red-600)}
+.promise{font-weight:700;font-size:21px;color:var(--ink)}
 .lead{font-size:19px;color:var(--ink-2)}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
-@media (max-width:960px){.hero-text,.hero-pic{grid-column:1 / -1}}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s2)}
+@media (max-width:960px){.hero h1,.hero-side{grid-column:1 / -1}.hero-side{max-width:560px}}
 @media (max-width:760px){
   .hero{padding-block:var(--s5) var(--s7)}
-  .hero-pic{display:none}
-  .hero-text{gap:var(--s4)}
+  .hero-text{row-gap:var(--s5)}
+  .hero-side{padding-left:var(--s4)}
   .hero h1{gap:var(--s3)}
   .promise{font-size:18px}
   .lead{font-size:18px}
@@ -167,8 +165,6 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
   .work h3{margin-top:var(--s3)}
 }
 
-.shot{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--blue-50)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .p-head{grid-column:1 / span 8;display:grid;gap:var(--s3);align-content:start}
 .p-head p{font-size:19px;color:var(--ink-2);text-wrap:pretty}
 .cards{grid-column:1 / -1;list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);align-items:stretch}
@@ -279,11 +275,8 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 }
 
 @keyframes in{from{opacity:0}to{opacity:1}}
-.hero-text>*,.hero-pic{animation:in 400ms ease both}
-.hero-text>*:nth-child(2){animation-delay:80ms}
-.hero-text>*:nth-child(3){animation-delay:160ms}
-.hero-text>*:nth-child(4){animation-delay:240ms}
-.hero-pic{animation-delay:200ms}
+.hero-text>*{animation:in 400ms ease both}
+.hero-side{animation-delay:120ms}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -311,7 +304,6 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 <a class="skip" href="#main">Naar de inhoud</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
@@ -351,14 +343,14 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
           <span class="sr">Keywork Design: </span>
           <span class="slogan">Je bedrijf, <span class="nw">maar scherper.</span></span>
         </h1>
-        <p class="promise">Een complete nieuwe website in 1 tot 2 dagen.</p>
-        <p class="lead">Ik neem je huidige website en bouw hem opnieuw op, zodat hij er goed uitziet en goed werkt op een telefoon. Ik ontwerp ook flyers, folders en visitekaartjes.</p>
-        <div class="cta-row">
-          <a class="btn btn-red" href="#contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Mail me over je website</a>
-          <a class="link" href="#work">Bekijk voor en na<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="hero-side">
+          <p class="promise">Een complete nieuwe website in 1 tot 2 dagen.</p>
+          <p class="lead">Ik ontwerp ook flyers, folders en visitekaartjes.</p>
+          <div class="cta-row">
+            <a class="btn btn-red" href="#contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Mail me over je website</a>
+          </div>
         </div>
       </div>
-      <div class="hero-pic frame"><div class="shot"><img src="/img/after-lichtbanner-full.jpg" alt="De nieuwe website van lichtbanner.nl, gemaakt door Keywork Design" width="1200" height="900" decoding="async"></div></div>
     </div>
   </section>
 
