@@ -37,6 +37,30 @@
     passive: true
   });
   onScroll();
+  document.querySelectorAll("[data-ba]").forEach(ba => {
+    const input = ba.querySelector("input");
+    const set = v => ba.style.setProperty("--pos", v + "%");
+    input.addEventListener("input", () => set(input.value));
+    set(input.value);
+    const scrollers = ba.querySelectorAll(".ph.scroll");
+    if (!scrollers.length) return;
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const tb = ba.querySelector(".tag-b");
+      if (tb) tb.insertAdjacentHTML("beforeend", ' <span class="hint">· scroll</span>');
+    }
+    ba.addEventListener("wheel", e => {
+      const L = [ ...scrollers ].reduce((m, x) => x.scrollHeight > m.scrollHeight ? x : m);
+      const max = L.scrollHeight - L.clientHeight;
+      if (e.deltaY < 0 && L.scrollTop > 0 || e.deltaY > 0 && L.scrollTop < max - 1) {
+        e.preventDefault();
+        scrollers.forEach(x => {
+          x.scrollTop += e.deltaY;
+        });
+      }
+    }, {
+      passive: false
+    });
+  });
 }
 
 const pv = document.getElementById("privacy");
