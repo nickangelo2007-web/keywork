@@ -1,55 +1,11 @@
 window.MEER_WERK = [ {
-  title: "Posterreeks Keywork Design",
+  title: "Keywork Design: drukwerk",
   kind: "Drukwerk, huisstijl",
-  desc: "Drie A3-posters voor mijn eigen webdesignbedrijf Keywork Design. Elke poster vertelt een deel van het verhaal: de slogan, de levertijd van twee dagen en de prijzen.",
+  desc: "Drukwerk voor mijn eigen webdesignbedrijf Keywork Design: een posterreeks van drie A3-posters, een A5-flyer, een visitekaartje, een ansichtkaart en stickers. Alles draait om de slogan Your business, but sharper.",
   media: "assets/work/keywork-poster-1.jpg",
   alt: "Blauwe poster met de tekst Your business, but sharper. en de prijs van 299 euro",
   contain: true,
-  gallery: [ "assets/work/keywork-poster-2.jpg", "assets/work/keywork-poster-3.jpg" ],
-  idea: [],
-  process: [],
-  result: []
-}, {
-  title: "Flyer Keywork Design",
-  kind: "Drukwerk, huisstijl",
-  desc: "Een A5-flyer voor Keywork Design. Voorop de slogan \u201cYour business, but sharper.\u201d, achterop de drie pakketten met prijzen.",
-  media: "assets/work/keywork-flyer-voor.jpg",
-  alt: "Flyer met een groot sleutelgat-logo en de tekst Your business, but sharper.",
-  contain: true,
-  gallery: [ "assets/work/keywork-flyer-achter.jpg" ],
-  idea: [],
-  process: [],
-  result: []
-}, {
-  title: "Visitekaartje Keywork Design",
-  kind: "Drukwerk, huisstijl",
-  desc: "Het visitekaartje van Keywork Design: voorop het logo en de slogan, achterop mijn gegevens.",
-  media: "assets/work/keywork-visitekaartje-voor.jpg",
-  alt: "Blauw visitekaartje met het sleutelgat-logo en de tekst Your business, but sharper.",
-  contain: true,
-  gallery: [ "assets/work/keywork-visitekaartje-achter.jpg" ],
-  idea: [],
-  process: [],
-  result: []
-}, {
-  title: "Ansichtkaart Keywork Design",
-  kind: "Drukwerk, huisstijl",
-  desc: "Een A6-bedankkaart die ik na een opdracht met de hand kan schrijven en opsturen.",
-  media: "assets/work/keywork-ansichtkaart-voor.jpg",
-  alt: "Blauwe ansichtkaart met de tekst Thank you. en het sleutelgat-logo",
-  contain: true,
-  gallery: [ "assets/work/keywork-ansichtkaart-achter.jpg" ],
-  idea: [],
-  process: [],
-  result: []
-}, {
-  title: "Stickers Keywork Design",
-  kind: "Drukwerk, huisstijl",
-  desc: "Twee ronde stickers van 60 mm: een met het sleutelgat-logo en een met het woordmerk en de slogan.",
-  media: "assets/work/keywork-sticker-a.png",
-  alt: "Ronde blauwe sticker met het sleutelgat-logo en de tekst Keywork Design",
-  contain: true,
-  gallery: [ "assets/work/keywork-sticker-b.png" ],
+  gallery: [ "assets/work/keywork-poster-2.jpg", "assets/work/keywork-poster-3.jpg", "assets/work/keywork-flyer-voor.jpg", "assets/work/keywork-flyer-achter.jpg", "assets/work/keywork-visitekaartje-voor.jpg", "assets/work/keywork-visitekaartje-achter.jpg", "assets/work/keywork-ansichtkaart-voor.jpg", "assets/work/keywork-ansichtkaart-achter.jpg", "assets/work/keywork-sticker-a.png", "assets/work/keywork-sticker-b.png" ],
   idea: [],
   process: [],
   result: []
