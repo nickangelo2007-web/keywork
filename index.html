@@ -104,16 +104,14 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 .hero h1{grid-column:1 / span 7;display:grid;gap:var(--s4)}
 .hero .big{font-size:clamp(64px,9vw,132px);line-height:1;margin-left:-.02em}
 .hero .slogan{font-size:clamp(34px,3vw + 14px,56px);font-weight:700;color:var(--ink);letter-spacing:-.015em}
-.hero-side{grid-column:8 / span 5;display:grid;gap:var(--s4);justify-items:start;padding-left:var(--s5);border-left:3px solid var(--red-600)}
 .promise{font-weight:700;font-size:21px;color:var(--ink)}
 .lead{font-size:19px;color:var(--ink-2)}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s2)}
-@media (max-width:960px){.hero h1,.hero-side{grid-column:1 / -1}.hero-side{max-width:560px}}
+@media (max-width:960px){.hero h1{grid-column:1 / -1}}
 @media (max-width:760px){
   .hero{padding-block:var(--s5) var(--s7)}
   .hero-text{row-gap:var(--s5)}
-  .hero-side{padding-left:var(--s4)}
-  .hero h1{gap:var(--s3)}
+    .hero h1{gap:var(--s3)}
   .promise{font-size:18px}
   .lead{font-size:18px}
   .cta-row{margin-top:var(--s2)}
@@ -276,7 +274,6 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
 
 @keyframes in{from{opacity:0}to{opacity:1}}
 .hero-text>*{animation:in 400ms ease both}
-.hero-side{animation-delay:120ms}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -343,13 +340,6 @@ a:hover{color:var(--blue-700);text-decoration-thickness:2px}
           <span class="sr">Keywork Design: </span>
           <span class="slogan">Je bedrijf, <span class="nw">maar scherper.</span></span>
         </h1>
-        <div class="hero-side">
-          <p class="promise">Een complete nieuwe website in 1 tot 2 dagen.</p>
-          <p class="lead">Ik ontwerp ook flyers, folders en visitekaartjes.</p>
-          <div class="cta-row">
-            <a class="btn btn-red" href="#contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Mail me over je website</a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
